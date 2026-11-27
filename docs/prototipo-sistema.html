@@ -1,0 +1,746 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sistema Rodway</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Schibsted+Grotesk:wght@500;700;800&display=swap">
+<style>
+/* Layout: app de documentación — barra lateral con árbol de nodos, barra superior con ruta + buscador + estado, columna de lectura con ficha de metadatos. */
+:root{
+  --bg:#ECEEF1; --surface:#FFFFFF; --sunken:#E2E5EA; --ink:#141821; --muted:#5B6272; --line:#D3D8DF;
+  --accent:#2C43DB; --accent-weak:#E2E6FC; --on-accent:#FFFFFF;
+  --ok:#17804F; --ok-weak:#DDF1E6; --val:#0B6F80; --val-weak:#D8EEF2;
+  --warn:#9A5F00; --warn-weak:#F8EBD2; --concept:#6D43BE; --concept-weak:#ECE3FA;
+  --redact:#141821;
+  --f-display:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --side:248px; --top:56px; --r:6px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0F1217; --surface:#161A21; --sunken:#1C212A; --ink:#E5E8EE; --muted:#949BAA; --line:#2A303B;
+  --accent:#8D9CFF; --accent-weak:#1E2546; --on-accent:#0F1217;
+  --ok:#5FD39A; --ok-weak:#13301F; --val:#5CC8D8; --val-weak:#0F2B31;
+  --warn:#F0B34A; --warn-weak:#33260C; --concept:#B79AF5; --concept-weak:#271D3D;
+  --redact:#E5E8EE; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1217; --surface:#161A21; --sunken:#1C212A; --ink:#E5E8EE; --muted:#949BAA; --line:#2A303B;
+  --accent:#8D9CFF; --accent-weak:#1E2546; --on-accent:#0F1217;
+  --ok:#5FD39A; --ok-weak:#13301F; --val:#5CC8D8; --val-weak:#0F2B31;
+  --warn:#F0B34A; --warn-weak:#33260C; --concept:#B79AF5; --concept-weak:#271D3D;
+  --redact:#E5E8EE; color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+.mono{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.02em}
+
+/* ── Shell ─────────────────────────── */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;height:var(--top);display:flex;align-items:center;gap:16px;
+  background:var(--surface);border-bottom:1px solid var(--line);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:800;font-size:1rem;letter-spacing:-.01em;white-space:nowrap;color:var(--ink);text-decoration:none}
+.brand-mark{width:22px;height:22px;display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.brand-mark i{background:var(--ink);border-radius:1px}
+.brand-mark i:nth-child(2){background:var(--accent)}
+.crumb{color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crumb b{color:var(--ink);font-weight:500}
+.top-r{margin-left:auto;display:flex;align-items:center;gap:10px}
+.search{display:flex;align-items:center;gap:10px;height:34px;padding:0 10px 0 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);color:var(--muted);font:inherit;font-size:.875rem;cursor:pointer}
+.search kbd{font-family:var(--f-mono);font-size:.7rem;border:1px solid var(--line);border-radius:4px;padding:1px 5px;background:var(--surface)}
+.status{display:flex;align-items:center;gap:7px;white-space:nowrap;color:var(--ok)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px var(--ok-weak)}
+.menu-btn{display:none;height:34px;padding:0 10px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);color:var(--ink);font:inherit;font-size:.875rem}
+
+.shell{display:grid;grid-template-columns:var(--side) minmax(0,1fr);min-height:calc(100vh - var(--top))}
+.side{position:sticky;top:calc(var(--top) + env(safe-area-inset-top,0px));height:calc(100vh - var(--top));overflow:auto;
+  border-right:1px solid var(--line);padding:20px 12px 32px max(12px,env(safe-area-inset-left,0px));background:var(--bg)}
+.group{margin-bottom:22px}
+.group-h{padding:0 10px 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.09em;font-size:.68rem}
+.nav a{display:flex;align-items:baseline;gap:10px;padding:6px 10px;border-radius:var(--r);color:var(--ink);text-decoration:none;font-size:.9rem;line-height:1.35}
+.nav a .mono{color:var(--muted);font-size:.7rem;min-width:44px}
+.nav a:hover{background:var(--sunken)}
+.nav a[aria-current="page"]{background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.nav a[aria-current="page"] .mono{color:var(--accent)}
+.nav .sub{margin:2px 0 4px 54px;border-left:1px solid var(--line)}
+.nav .sub a{padding:3px 10px;font-size:.82rem;color:var(--muted)}
+.side-foot{margin-top:28px;padding:12px 10px 0;border-top:1px solid var(--line);color:var(--muted)}
+
+main{min-width:0;padding-block:40px 96px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.view{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+.read{max-width:66ch}
+
+/* ── Tipografía ─────────────────────── */
+.eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;color:var(--muted)}
+.eyebrow .id{color:var(--accent);font-weight:500}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(2rem,1.3rem + 2.6vw,3.1rem);line-height:1.06;font-weight:800}
+h2{font-size:1.5rem;line-height:1.2;font-weight:700}
+h3{font-size:1.1rem;line-height:1.3;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+.lede{font-size:1.15rem;color:var(--muted);max-width:60ch}
+.stack{display:flex;flex-direction:column;gap:16px}
+.stack-s{display:flex;flex-direction:column;gap:8px}
+.sec{display:flex;flex-direction:column;gap:18px;scroll-margin-top:calc(var(--top) + 24px)}
+.sec-h{display:flex;align-items:baseline;gap:14px;padding-top:28px;border-top:1px solid var(--line)}
+.sec-h .mono{color:var(--accent)}
+
+/* ── Componentes ────────────────────── */
+.pill{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:4px;font-family:var(--f-mono);font-size:.7rem;font-weight:500;letter-spacing:.02em;white-space:nowrap;border:1px solid transparent}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.p-ok{color:var(--ok);background:var(--ok-weak)}
+.p-val{color:var(--val);background:var(--val-weak)}
+.p-warn{color:var(--warn);background:var(--warn-weak)}
+.p-next{color:var(--muted);border:1px dashed var(--muted);background:transparent}
+.p-next::before{background:transparent;border:1px solid currentColor}
+.p-concept{color:var(--concept);background:var(--concept-weak)}
+.p-conf{color:var(--ink);background:repeating-linear-gradient(135deg,var(--sunken) 0 4px,var(--surface) 4px 8px);border-color:var(--line)}
+.tag{display:inline-block;padding:2px 8px;border:1px solid var(--line);border-radius:4px;font-size:.78rem;color:var(--muted);background:var(--surface)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 16px;border-radius:var(--r);font:500 .92rem var(--f-body);text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--surface);cursor:pointer}
+.btn .mono{opacity:.75;font-size:.7rem}
+.btn-p{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.btn:hover{filter:brightness(1.06)}
+
+.meta{display:grid;grid-template-columns:minmax(120px,max-content) minmax(0,1fr);border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden}
+.meta dt,.meta dd{margin:0;padding:10px 14px;border-top:1px solid var(--line)}
+.meta dt:first-of-type,.meta dt:first-of-type + dd{border-top:0}
+.meta dt{color:var(--muted);font-family:var(--f-mono);font-size:.74rem;letter-spacing:.03em;text-transform:uppercase;padding-top:13px}
+.meta dd{font-size:.95rem}
+
+.quote{border-left:3px solid var(--accent);padding:4px 0 4px 18px;font-family:var(--f-display);font-weight:500;font-size:1.25rem;line-height:1.4;letter-spacing:-.01em}
+.callout{display:flex;gap:14px;padding:16px 18px;border-radius:var(--r);background:var(--warn-weak);color:var(--ink);border:1px solid color-mix(in srgb,var(--warn) 35%,transparent)}
+.callout .mono{color:var(--warn);font-weight:500;white-space:nowrap}
+.note{color:var(--muted);font-size:.85rem}
+.pending{font-family:var(--f-mono);font-size:.8rem;color:var(--warn);background:var(--warn-weak);padding:1px 6px;border-radius:3px}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{display:flex;flex-direction:column;gap:10px;padding:16px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);text-decoration:none;color:var(--ink)}
+.card:hover{border-color:var(--accent)}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card-top .mono{color:var(--muted)}
+.card p{color:var(--muted);font-size:.9rem;line-height:1.5}
+
+/* Tablas */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:11px 14px;border-top:1px solid var(--line);vertical-align:top}
+thead th{border-top:0;font-family:var(--f-mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:500;background:var(--sunken);white-space:nowrap}
+td .mono{color:var(--muted)}
+tbody tr.row-link{cursor:pointer}
+tbody tr.row-link:hover td{background:var(--bg)}
+.matrix td.c,.matrix th.c{text-align:center;width:110px}
+.hit{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.miss{display:inline-block;width:12px;height:2px;background:var(--line);vertical-align:middle}
+
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.filter{height:32px;padding:0 12px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:.85rem;cursor:pointer}
+.filter[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* Checklist de requisitos */
+.reqs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.reqs li{display:flex;gap:14px;align-items:baseline;padding:10px 14px;border-top:1px solid var(--line)}
+.reqs li:first-child{border-top:0}
+.reqs .mono{color:var(--accent);min-width:46px}
+
+/* Pipeline */
+.pipe{display:flex;flex-direction:column;gap:14px}
+.pipe-track{display:flex;align-items:stretch;gap:0;overflow-x:auto;padding:4px 2px 10px}
+.node{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:128px;padding:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.node .mono{color:var(--muted);font-size:.68rem}
+.node b{font-family:var(--f-display);font-size:.95rem;line-height:1.2}
+.node[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.node.is-next{border-style:dashed;background:transparent}
+.arrow{flex:0 0 22px;align-self:center;height:1px;background:var(--line);position:relative}
+.arrow::after{content:"";position:absolute;right:0;top:-3px;border:3.5px solid transparent;border-left:5px solid var(--muted);border-right:0}
+.pipe-detail{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;padding:16px 18px;border-radius:var(--r);background:var(--sunken)}
+.pipe-detail .note{grid-column:1/-1}
+
+/* ADR */
+.adrs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.adr{display:flex;flex-direction:column;gap:12px;padding:18px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.adr-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.adr-top .mono{color:var(--accent);font-weight:500}
+.adr dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 12px;font-size:.88rem;line-height:1.5}
+.adr dt{font-family:var(--f-mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding-top:3px}
+.adr dd{margin:0}
+
+/* Matriz de estados de carta */
+.states{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:12px}
+.st{display:flex;flex-direction:column;gap:8px;align-items:center}
+.gcard{position:relative;width:100%;max-width:120px;aspect-ratio:5/7;border-radius:8px;border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;padding:8px;gap:6px;overflow:hidden}
+.gcard .art{flex:1;border-radius:4px;background:linear-gradient(160deg,var(--accent-weak),var(--sunken))}
+.gcard .ln{height:5px;border-radius:2px;background:var(--line)}
+.gcard .ln.s{width:60%}
+.gcard .cost{position:absolute;top:6px;right:6px;width:18px;height:18px;border-radius:50%;background:var(--ink);color:var(--bg);font:500 .62rem/18px var(--f-mono);text-align:center}
+.st-sel .gcard{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent);transform:translateY(-6px)}
+.st-exh .gcard{transform:rotate(90deg) scale(.72)}
+.st-blk .gcard{opacity:.45}
+.st-blk .gcard::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 6px,color-mix(in srgb,var(--ink) 18%,transparent) 6px 7px)}
+.st-sil .gcard .ln{background:transparent;border-top:1px dashed var(--muted);height:0}
+.st-sil .gcard::after{content:"silenciada";position:absolute;left:0;right:0;bottom:44%;text-align:center;font:500 .6rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface);padding:2px 0}
+.st-aff .gcard{border-color:var(--concept);box-shadow:0 0 0 2px var(--concept-weak)}
+.st-aff .gcard .badge{position:absolute;left:6px;top:6px;font:500 .58rem var(--f-mono);padding:1px 4px;border-radius:3px;background:var(--concept);color:var(--surface)}
+.st span{font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
+.states-wrap{padding:22px 18px 18px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg)}
+
+/* Reporte de pruebas */
+.report{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.suite{display:flex;flex-direction:column;gap:10px;padding:18px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.suite-n{font-family:var(--f-display);font-weight:800;font-size:2.2rem;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.suite-n small{font-size:1rem;color:var(--muted);font-weight:500}
+.bar{height:6px;border-radius:3px;background:var(--ok)}
+.suite p{font-size:.88rem;color:var(--muted);line-height:1.45}
+
+/* Roadmap */
+.road{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.road li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:14px;padding-bottom:20px;position:relative}
+.road li::before{content:"";position:absolute;left:9px;top:18px;bottom:0;width:1px;background:var(--line)}
+.road li:last-child::before{display:none}
+.road .k{width:20px;height:20px;border-radius:50%;border:2px solid var(--ok);background:var(--ok-weak);margin-top:2px}
+.road .k.n{border:2px dashed var(--muted);background:var(--bg)}
+.road .k.x{border:2px solid var(--line);background:var(--bg)}
+.road ul{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:.92rem}
+
+.rules{counter-reset:r;list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rules li{counter-increment:r;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.rules li::before{content:"R-0" counter(r);font-family:var(--f-mono);font-size:.74rem;color:var(--accent);padding-top:3px}
+
+.redact{background:var(--redact);color:transparent;border-radius:2px;user-select:none;padding:0 2px}
+.shot{display:flex;flex-direction:column;gap:8px;padding:18px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);font-size:.88rem}
+.shot-row{display:grid;grid-template-columns:1.4fr 1fr .8fr .7fr;gap:12px;padding:8px 0;border-top:1px solid var(--line);align-items:center}
+.shot-row.h{border-top:0;font-family:var(--f-mono);font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.access{display:flex;gap:14px;padding:16px 18px;border-radius:var(--r);border:1px solid var(--line);background:repeating-linear-gradient(135deg,var(--sunken) 0 6px,var(--surface) 6px 12px)}
+.access p{background:var(--surface);padding:8px 10px;border-radius:4px}
+
+.contact-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.copy{height:30px;padding:0 10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit;font-size:.8rem;cursor:pointer}
+
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.sw{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--surface)}
+.sw i{display:block;height:56px}
+.sw div{padding:8px 10px}
+.type-row{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--line);align-items:baseline}
+
+.pager{display:flex;justify-content:space-between;gap:12px;padding-top:24px;border-top:1px solid var(--line)}
+.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);min-width:0}
+.pager a .mono{color:var(--muted)}
+.pager a:last-child{text-align:right;margin-left:auto}
+
+/* Paleta de comandos */
+.pal-bg{position:fixed;inset:0;z-index:50;background:color-mix(in srgb,var(--ink) 35%,transparent);display:flex;justify-content:center;align-items:flex-start;padding:max(12vh,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px))}
+.pal{width:100%;max-width:560px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 20px 50px -20px rgba(0,0,0,.4);overflow:hidden}
+.pal input{width:100%;height:52px;border:0;border-bottom:1px solid var(--line);padding:0 18px;font:inherit;font-size:1rem;background:transparent;color:var(--ink);outline:none}
+.pal ul{list-style:none;margin:0;padding:6px;max-height:360px;overflow:auto}
+.pal li a{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:var(--r);color:var(--ink);text-decoration:none;font-size:.92rem}
+.pal li a .mono{color:var(--muted);min-width:52px}
+.pal li a.on{background:var(--accent-weak)}
+.pal-foot{padding:8px 14px;border-top:1px solid var(--line);color:var(--muted)}
+
+@media (max-width:900px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .side{position:fixed;top:calc(var(--top) + env(safe-area-inset-top,0px));left:0;bottom:0;width:min(300px,86vw);height:auto;z-index:25;background:var(--surface);transform:translateX(-102%);transition:transform .2s ease;box-shadow:0 0 40px -10px rgba(0,0,0,.3)}
+  .side.open{transform:none}
+  .menu-btn{display:inline-flex;align-items:center}
+  .crumb{display:none}
+  .search span.lbl{display:none}
+}
+@media (max-width:560px){
+  .status span{display:none}
+  .meta{grid-template-columns:minmax(0,1fr)}
+  .meta dd{border-top:0;padding-top:0}
+  .meta dt{padding-bottom:2px}
+  .shot-row{grid-template-columns:1.3fr 1fr .8fr}
+  .shot-row > :nth-child(4){display:none}
+  .type-row{grid-template-columns:minmax(0,1fr)}
+  .pager{flex-direction:column}
+  .pager a:last-child{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head><body>
+
+<header class="top">
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="side">Menú</button>
+  <a class="brand" href="#indice" aria-label="Francisco Rodway, ir al índice"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>rodway</a>
+  <div class="crumb mono" id="crumb">francisco-rodway / <b>índice</b></div>
+  <div class="top-r">
+    <button class="search" id="searchBtn" aria-haspopup="dialog"><span class="lbl">Buscar nodo</span><kbd>⌘K</kbd></button>
+    <div class="status mono" title="Estado actual"><i class="dot" aria-hidden="true"></i><span>Disponible</span></div>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="side" id="side" aria-label="Nodos del sistema">
+    <div class="group">
+      <div class="group-h mono">Sistema</div>
+      <div class="nav">
+        <a href="#indice"><span class="mono">SYS-00</span>Índice</a>
+        <a href="#capacidades"><span class="mono">SYS-01</span>Capacidades</a>
+        <a href="#fundamentos"><span class="mono">SYS-02</span>Fundamentos</a>
+      </div>
+    </div>
+    <div class="group">
+      <div class="group-h mono">Registro</div>
+      <div class="nav">
+        <a href="#registro"><span class="mono">PRJ-00</span>Todos los proyectos</a>
+        <a href="#cerebro-arena"><span class="mono">PRJ-01</span>Cerebro Arena</a>
+        <div class="sub" id="caseToc">
+          <a href="#cerebro-arena" data-sec="ca-problema">01 Problema</a>
+          <a href="#cerebro-arena" data-sec="ca-alcance">02 Alcance</a>
+          <a href="#cerebro-arena" data-sec="ca-arquitectura">04 Arquitectura</a>
+          <a href="#cerebro-arena" data-sec="ca-decisiones">05 Decisiones</a>
+          <a href="#cerebro-arena" data-sec="ca-interfaz">06 Interfaz</a>
+          <a href="#cerebro-arena" data-sec="ca-validacion">07 Validación</a>
+          <a href="#cerebro-arena" data-sec="ca-resultado">08 Resultado</a>
+        </div>
+        <a href="#gobernanza"><span class="mono">PRJ-02</span>Gobernanza DS</a>
+        <a href="#municipal"><span class="mono">PRJ-03</span>Producto municipal</a>
+      </div>
+    </div>
+    <div class="group">
+      <div class="group-h mono">Operador</div>
+      <div class="nav">
+        <a href="#perfil"><span class="mono">OPR-01</span>Perfil</a>
+        <a href="#contacto"><span class="mono">OPR-02</span>Canal abierto</a>
+      </div>
+    </div>
+    <div class="side-foot mono">v1.0 · nov 2026<br>Primera publicación</div>
+  </nav>
+
+  <main id="main">
+
+  <!-- ═════ SYS-00 ÍNDICE ═════ -->
+  <section class="view" data-view="indice" data-crumb="índice">
+    <div class="stack">
+      <div class="eyebrow mono"><span class="id">SYS-00</span><span>Índice del sistema</span><span>v1.0</span></div>
+      <h1>Diseño productos digitales que convierten sistemas complejos en experiencias claras.</h1>
+      <p class="lede">Trabajo conectando interfaz, reglas de negocio, componentes reutilizables y validación técnica para diseñar soluciones que no solo se vean bien, sino que puedan crecer y mantenerse.</p>
+    </div>
+    <dl class="meta">
+      <dt>Operador</dt><dd>Francisco Rodway</dd>
+      <dt>Rol</dt><dd>Diseñador de interfaces</dd>
+      <dt>Especialidad</dt><dd>Sistemas de diseño · productos de alta complejidad · colaboración diseño–desarrollo</dd>
+      <dt>Estado</dt><dd><span class="pill p-ok">Disponible</span></dd>
+    </dl>
+    <div class="btns">
+      <a class="btn btn-p" href="#cerebro-arena"><span class="mono">PRJ-01</span>Abrir caso principal</a>
+      <a class="btn" href="#perfil"><span class="mono">OPR-01</span>Ver perfil</a>
+    </div>
+    <div class="sec">
+      <div class="sec-h"><span class="mono">REG</span><h2>Registro</h2></div>
+      <div class="cards">
+        <a class="card" href="#cerebro-arena"><div class="card-top"><span class="mono">PRJ-01 · principal</span><span class="pill p-val">En desarrollo</span></div><h3>Cerebro Arena</h3><p>Plataforma para desarrollar y validar un juego de cartas complejo.</p></a>
+        <a class="card" href="#gobernanza"><div class="card-top"><span class="mono">PRJ-02 · breve</span><span class="pill p-concept">Concepto</span></div><h3>Gobernanza de Design Systems</h3><p>Auditar componentes, tokens y adopción sobre librerías de terceros.</p></a>
+        <a class="card" href="#municipal"><div class="card-top"><span class="mono">PRJ-03 · breve</span><span class="pill p-conf">Confidencial</span></div><h3>Producto municipal</h3><p>Estandarización de interfaces y flujos administrativos complejos.</p></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════ SYS-01 CAPACIDADES ═════ -->
+  <section class="view" data-view="capacidades" data-crumb="sistema / capacidades" hidden>
+    <div class="stack">
+      <div class="eyebrow mono"><span class="id">SYS-01</span><span>Capacidades</span></div>
+      <h1>Cada capacidad apunta a un proyecto que la demuestra.</h1>
+      <p class="lede">Las áreas de trabajo, cruzadas con el registro. Selecciona un proyecto en la cabecera para abrirlo.</p>
+    </div>
+    <div class="tbl-wrap">
+      <table class="matrix">
+        <thead><tr><th>Capacidad</th><th class="c"><a href="#cerebro-arena">PRJ-01</a></th><th class="c"><a href="#gobernanza">PRJ-02</a></th><th class="c"><a href="#municipal">PRJ-03</a></th></tr></thead>
+        <tbody>
+          <tr><td>Diseño de interfaces y productos digitales</td><td class="c"><i class="hit" title="Sí"></i></td><td class="c"><i class="hit" title="Sí"></i></td><td class="c"><i class="hit" title="Sí"></i></td></tr>
+          <tr><td>Sistemas de diseño y arquitectura de componentes</td><td class="c"><i class="hit" title="Sí"></i></td><td class="c"><i class="hit" title="Sí"></i></td><td class="c"><i class="hit" title="Sí"></i></td></tr>
+          <tr><td>Accesibilidad y diseño responsive</td><td class="c"><i class="miss" title="No"></i></td><td class="c"><i class="hit" title="Sí"></i></td><td class="c"><i class="hit" title="Sí"></i></td></tr>
+          <tr><td>Prototipado y validación de flujos</td><td class="c"><i class="hit" title="Sí"></i></td><td class="c"><i class="miss" title="No"></i></td><td class="c"><i class="hit" title="Sí"></i></td></tr>
+          <tr><td>Colaboración diseño–desarrollo</td><td class="c"><i class="hit" title="Sí"></i></td><td class="c"><i class="hit" title="Sí"></i></td><td class="c"><i class="hit" title="Sí"></i></td></tr>
+          <tr><td>IA aplicada al proceso de diseño y construcción</td><td class="c"><i class="hit" title="Sí"></i></td><td class="c"><i class="miss" title="No"></i></td><td class="c"><i class="miss" title="No"></i></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Borrador: revisar cada cruce y marcar solo lo que el caso muestra con evidencia.</p>
+  </section>
+
+  <!-- ═════ SYS-02 FUNDAMENTOS ═════ -->
+  <section class="view" data-view="fundamentos" data-crumb="sistema / fundamentos" hidden>
+    <div class="stack">
+      <div class="eyebrow mono"><span class="id">SYS-02</span><span>Fundamentos</span></div>
+      <h1>Este portafolio también es un sistema documentado.</h1>
+      <p class="lede">Los tokens con que está construido. Los estados son el lenguaje común entre proyectos: cada afirmación lleva el suyo.</p>
+    </div>
+    <div class="sec">
+      <h2>Estados</h2>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Token</th><th>Significado</th></tr></thead>
+        <tbody>
+          <tr><td><span class="pill p-ok">Implementado</span></td><td>Existe y funciona.</td></tr>
+          <tr><td><span class="pill p-val">Validado</span></td><td>Existe y tiene evidencia: pruebas, partidas, auditoría.</td></tr>
+          <tr><td><span class="pill p-warn">En consolidación</span></td><td>Existe, pero distribuido o parcial.</td></tr>
+          <tr><td><span class="pill p-next">Próxima etapa</span></td><td>Planificado, todavía no construido.</td></tr>
+          <tr><td><span class="pill p-concept">Concepto</span></td><td>Propuesta de diseño sin implementación.</td></tr>
+          <tr><td><span class="pill p-conf">Confidencial</span></td><td>Contenido anonimizado o limitado.</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="sec">
+      <h2>Color</h2>
+      <div class="swatches">
+        <div class="sw"><i style="background:var(--ink)"></i><div class="mono">--ink</div></div>
+        <div class="sw"><i style="background:var(--accent)"></i><div class="mono">--accent</div></div>
+        <div class="sw"><i style="background:var(--bg)"></i><div class="mono">--bg</div></div>
+        <div class="sw"><i style="background:var(--surface)"></i><div class="mono">--surface</div></div>
+        <div class="sw"><i style="background:var(--line)"></i><div class="mono">--line</div></div>
+        <div class="sw"><i style="background:var(--muted)"></i><div class="mono">--muted</div></div>
+      </div>
+    </div>
+    <div class="sec">
+      <h2>Tipografía</h2>
+      <div>
+        <div class="type-row"><span class="mono">display</span><span style="font-family:var(--f-display);font-weight:800;font-size:1.8rem;letter-spacing:-.02em;line-height:1.1">Schibsted Grotesk</span></div>
+        <div class="type-row"><span class="mono">body</span><span>IBM Plex Sans para lectura continua, a 16px y 66 caracteres por línea.</span></div>
+        <div class="type-row"><span class="mono">data</span><span class="mono" style="font-size:.9rem">IBM Plex Mono · IDs, metadatos, estados</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════ PRJ-00 REGISTRO ═════ -->
+  <section class="view" data-view="registro" data-crumb="registro" hidden>
+    <div class="stack">
+      <div class="eyebrow mono"><span class="id">PRJ-00</span><span>Registro de proyectos</span><span>3 entradas</span></div>
+      <h1>Proyectos seleccionados</h1>
+    </div>
+    <div class="filters" role="group" aria-label="Filtrar por tipo">
+      <button class="filter" aria-pressed="true" data-f="all">Todos</button>
+      <button class="filter" aria-pressed="false" data-f="principal">Caso principal</button>
+      <button class="filter" aria-pressed="false" data-f="breve">Caso breve</button>
+    </div>
+    <div class="tbl-wrap">
+      <table id="regTable">
+        <thead><tr><th>ID</th><th>Proyecto</th><th>Estado</th><th>Áreas</th></tr></thead>
+        <tbody>
+          <tr class="row-link" data-type="principal" data-href="#cerebro-arena"><td class="mono">PRJ-01</td><td><a href="#cerebro-arena"><b>Cerebro Arena</b></a><br><span class="note">Diseño de una plataforma para desarrollar y validar un juego de cartas complejo.</span></td><td><span class="pill p-val">En desarrollo</span></td><td><div class="tags"><span class="tag">Product Design</span><span class="tag">UI</span><span class="tag">Sistemas</span><span class="tag">Frontend</span><span class="tag">IA</span></div></td></tr>
+          <tr class="row-link" data-type="breve" data-href="#gobernanza"><td class="mono">PRJ-02</td><td><a href="#gobernanza"><b>Gobernanza de Design Systems</b></a><br><span class="note">Detectar inconsistencias, deuda visual y problemas de adopción en productos sobre librerías de terceros.</span></td><td><span class="pill p-concept">Concepto</span></td><td><div class="tags"><span class="tag">Design Systems</span><span class="tag">UX B2B</span><span class="tag">Visualización</span></div></td></tr>
+          <tr class="row-link" data-type="breve" data-href="#municipal"><td class="mono">PRJ-03</td><td><a href="#municipal"><b>Producto municipal</b></a><br><span class="note">Estandarización de interfaces y flujos para procesos administrativos complejos.</span></td><td><span class="pill p-conf">Confidencial</span></td><td><div class="tags"><span class="tag">UI Design</span><span class="tag">Flujos</span><span class="tag">Handoff</span></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ═════ PRJ-01 CEREBRO ARENA ═════ -->
+  <section class="view" data-view="cerebro-arena" data-crumb="registro / prj-01 cerebro-arena" hidden>
+    <div class="stack">
+      <div class="eyebrow mono"><span class="id">PRJ-01</span><span>Caso principal</span><span>Lectura 7 min</span></div>
+      <h1>Cerebro Arena</h1>
+      <p class="lede">Diseño de una plataforma para desarrollar y validar un juego de cartas complejo, sin depender de que haya otros jugadores disponibles.</p>
+    </div>
+    <dl class="meta">
+      <dt>Rol</dt><dd>Product Designer y creador del producto</dd>
+      <dt>Responsable de</dt><dd>Definición de producto, arquitectura de experiencia, interfaz, sistema visual, especificaciones, validación y dirección de implementación</dd>
+      <dt>Estado</dt><dd><span class="pill p-val">En desarrollo</span>&nbsp; Producto funcional</dd>
+      <dt>Plataforma</dt><dd>Web local</dd>
+      <dt>Dominio</dt><dd>Mitos y Leyendas, juego de cartas coleccionables</dd>
+    </dl>
+    <p class="quote">¿Cómo puedo probar un mazo de forma consistente cuando jugar contra otra persona no siempre es posible?</p>
+
+    <div class="sec" id="ca-problema">
+      <div class="sec-h"><span class="mono">01</span><h2>Problema</h2></div>
+      <div class="read stack">
+        <p>Probar un mazo competitivo requiere repetir partidas, enfrentar estrategias distintas y observar cómo responde cada decisión. En la práctica depende de encontrar jugadores, coordinar horarios y registrar resultados a mano que muchas veces no son comparables.</p>
+        <p>Una mesa virtual permite representar cartas, pero no comprende las reglas, no toma decisiones y no explica por qué una partida terminó de cierta forma. El desafío no era digitalizar el tablero, sino construir una base capaz de:</p>
+      </div>
+      <ul class="reqs">
+        <li><span class="mono">REQ-1</span>Representar correctamente el estado de una partida</li>
+        <li><span class="mono">REQ-2</span>Aplicar reglas de forma consistente</li>
+        <li><span class="mono">REQ-3</span>Permitir que un bot tome acciones válidas</li>
+        <li><span class="mono">REQ-4</span>Repetir escenarios bajo las mismas condiciones</li>
+        <li><span class="mono">REQ-5</span>Registrar evidencia útil para analizar mazos y estrategias</li>
+      </ul>
+    </div>
+
+    <div class="sec" id="ca-alcance">
+      <div class="sec-h"><span class="mono">02</span><h2>Alcance</h2></div>
+      <p class="read">Cerebro Arena es un laboratorio de pruebas para jugadores y creadores de mazos. Para que la idea no creciera sin control, prioricé un vertical verificable.</p>
+      <dl class="meta">
+        <dt>Enfrentamiento</dt><dd>Guerrero vs. Sacerdote</dd>
+        <dt>Mazo principal</dt><dd class="mono" style="font-size:.9rem">50 cartas</dd>
+        <dt>Side deck</dt><dd class="mono" style="font-size:.9rem">15 cartas</dd>
+        <dt>A certificar</dt><dd class="mono" style="font-size:.9rem">65 cartas únicas</dd>
+        <dt>Catálogo</dt><dd class="mono" style="font-size:.9rem">1.782 registros</dd>
+      </dl>
+      <p class="read"><b>Criterio de éxito:</b> ¿puede el sistema completar partidas válidas, repetirlas y demostrar qué ocurrió?</p>
+    </div>
+
+    <div class="sec" id="ca-enfoque">
+      <div class="sec-h"><span class="mono">03</span><h2>Enfoque</h2></div>
+      <div class="read stack">
+        <p><b>Primero, resolver la complejidad funcional.</b> Un motor determinista: el mismo estado, la misma acción y los mismos datos producen el mismo resultado. Eso permite validar reglas, detectar errores y reproducir partidas.</p>
+        <p><b>Después, convertir esa capacidad en una experiencia clara.</b> La interfaz ayuda al jugador a entender qué está ocurriendo, qué puede hacer, por qué una acción está o no disponible, cómo cambió el estado y qué aprender del resultado.</p>
+      </div>
+    </div>
+
+    <div class="sec" id="ca-arquitectura">
+      <div class="sec-h"><span class="mono">04</span><h2>Arquitectura</h2></div>
+      <p class="read">Responsabilidades separadas para que reglas, estrategias e interfaz evolucionen sin volverse una sola pieza difícil de mantener. Selecciona un nodo.</p>
+      <div class="pipe">
+        <div class="pipe-track" id="pipe" role="group" aria-label="Cadena de la arquitectura"></div>
+        <div class="pipe-detail" id="pipeDetail" aria-live="polite"></div>
+      </div>
+      <p class="note">La IA no reemplaza las reglas: opera solo sobre acciones permitidas por el motor. Estados de cada nodo por confirmar antes de publicar.</p>
+    </div>
+
+    <div class="sec" id="ca-decisiones">
+      <div class="sec-h"><span class="mono">05</span><h2>Decisiones registradas</h2></div>
+      <div class="adrs">
+        <article class="adr"><div class="adr-top"><span class="mono">ADR-01</span><span class="pill p-ok">Aceptada</span></div><h3>Núcleo determinista antes que una IA más compleja</h3>
+          <dl><dt>Contexto</dt><dd>Una IA sofisticada no sirve si ejecuta movimientos inválidos o sus resultados no se pueden repetir.</dd><dt>Decisión</dt><dd>Priorizar motor, validación de estados y certificación antes de modelos generativos.</dd><dt>Efecto</dt><dd>Las estrategias se comparan con confianza.</dd></dl></article>
+        <article class="adr"><div class="adr-top"><span class="mono">ADR-02</span><span class="pill p-ok">Aceptada</span></div><h3>Un vertical completo antes que un catálogo superficial</h3>
+          <dl><dt>Contexto</dt><dd>El catálogo tiene 1.782 registros; implementarlos a medias daría una demo amplia y poco confiable.</dd><dt>Decisión</dt><dd>Certificar primero 65 cartas únicas de dos mazos completos y sus side decks.</dd><dt>Efecto</dt><dd>Alcance estrecho, resultados confiables.</dd></dl></article>
+        <article class="adr"><div class="adr-top"><span class="mono">ADR-03</span><span class="pill p-ok">Aceptada</span></div><h3>Evidencia antes que una demo aislada</h3>
+          <dl><dt>Contexto</dt><dd>Una partida que parece funcionar no demuestra estabilidad.</dd><dt>Decisión</dt><dd>Pruebas automatizadas, semillas reproducibles y registros de ejecución.</dd><dt>Efecto</dt><dd>El comportamiento se evalúa con datos.</dd></dl></article>
+        <article class="adr"><div class="adr-top"><span class="mono">ADR-04</span><span class="pill p-ok">Aceptada</span></div><h3>Complejidad progresiva en la interfaz</h3>
+          <dl><dt>Contexto</dt><dd>Jugar no debería exigir interpretar el estado interno del motor.</dd><dt>Decisión</dt><dd>Registro, decisiones del bot y validaciones viven en capas secundarias.</dd><dt>Efecto</dt><dd>Tablero legible, análisis disponible cuando se necesita.</dd></dl></article>
+      </div>
+    </div>
+
+    <div class="sec" id="ca-interfaz">
+      <div class="sec-h"><span class="mono">06</span><h2>Sistema de interfaz</h2></div>
+      <p class="read">Una mesa de juego funcional, no una reproducción literal de una mesa física. Los componentes se diseñan desde los estados reales del motor: una carta no tiene una sola apariencia.</p>
+      <div class="states-wrap">
+        <div class="states">
+          <div class="st"><div class="gcard"><b class="cost">3</b><div class="art"></div><div class="ln"></div><div class="ln s"></div></div><span>disponible</span></div>
+          <div class="st st-sel"><div class="gcard"><b class="cost">3</b><div class="art"></div><div class="ln"></div><div class="ln s"></div></div><span>seleccionada</span></div>
+          <div class="st st-exh"><div class="gcard"><b class="cost">3</b><div class="art"></div><div class="ln"></div><div class="ln s"></div></div><span>agotada</span></div>
+          <div class="st st-blk"><div class="gcard"><b class="cost">3</b><div class="art"></div><div class="ln"></div><div class="ln s"></div></div><span>bloqueada</span></div>
+          <div class="st st-sil"><div class="gcard"><b class="cost">3</b><div class="art"></div><div class="ln"></div><div class="ln s"></div></div><span>silenciada</span></div>
+          <div class="st st-aff"><div class="gcard"><b class="cost">3</b><span class="badge">+1</span><div class="art"></div><div class="ln"></div><div class="ln s"></div></div><span>afectada</span></div>
+        </div>
+      </div>
+      <p class="note">Matriz de estados del componente carta. Placeholder: reemplazar por el componente real de Figma.</p>
+      <p class="read">Jerarquía del tablero: zonas de jugador y oponente · cartas disponibles, seleccionadas y bloqueadas · fase y turno · acciones primarias y contextuales · eventos recientes · información avanzada de análisis.</p>
+    </div>
+
+    <div class="sec" id="ca-validacion">
+      <div class="sec-h"><span class="mono">07</span><h2>Validación</h2></div>
+      <div class="report">
+        <div class="suite"><div class="card-top"><span class="mono">SUITE · partidas</span><span class="pill p-val">Validado</span></div><div class="suite-n">10<small> / 10</small></div><div class="bar" role="img" aria-label="100 por ciento"></div><p>Partidas completas Guerrero vs. Sacerdote, con y sin side deck.</p></div>
+        <div class="suite"><div class="card-top"><span class="mono">SUITE · motor + catálogo</span><span class="pill p-val">Validado</span></div><div class="suite-n">141<small> / 141</small></div><div class="bar" role="img" aria-label="100 por ciento"></div><p>Pruebas automatizadas aprobadas en la última auditoría documentada.</p></div>
+      </div>
+      <div class="callout"><span class="mono">HALLAZGO</span><p>Las acciones legales aún no están expuestas como una API única: parte de esa lógica está distribuida entre motor, interfaz y estrategia. Esto define la siguiente etapa, <b>DAR Core v1</b>.</p></div>
+    </div>
+
+    <div class="sec" id="ca-resultado">
+      <div class="sec-h"><span class="mono">08</span><h2>Resultado y próxima etapa</h2></div>
+      <p class="read">Cerebro Arena pasó de ser una idea para jugar contra un bot a una base verificable para experimentar con mazos, reglas y estrategias. Lo más importante es la relación trazable entre reglas, decisiones automatizadas, interfaz y evidencia técnica.</p>
+      <ol class="rules">
+        <li>La interfaz debe representar el estado real del sistema, no ocultar inconsistencias.</li>
+        <li>La reutilización funciona mejor cuando los componentes nacen de reglas y estados compartidos.</li>
+        <li>La IA aporta más valor cuando opera dentro de límites comprobables y sus resultados pueden evaluarse.</li>
+      </ol>
+      <ul class="road">
+        <li><i class="k" aria-hidden="true"></i><div><span class="pill p-val">Validado</span> <b>Vertical Guerrero vs. Sacerdote</b><ul><li>10/10 partidas · 141/141 pruebas</li></ul></div></li>
+        <li><i class="k n" aria-hidden="true"></i><div><span class="pill p-next">Próxima etapa</span> <b>DAR Core v1</b><ul><li>Centralizar las acciones legales (Legal Action API)</li><li>Generar replays reproducibles</li><li>Ampliar la certificación de escenarios</li><li>Diseñar el análisis posterior a la partida</li></ul></div></li>
+        <li><i class="k x" aria-hidden="true"></i><div><span class="tag">Fuera de alcance por ahora</span> <b>Meta Lab · RAG · estrategias avanzadas</b><ul><li>Deliberadamente después de consolidar la base</li></ul></div></li>
+      </ul>
+    </div>
+    <nav class="pager" aria-label="Siguiente nodo"><a href="#registro"><span class="mono">← PRJ-00</span>Registro</a><a href="#gobernanza"><span class="mono">PRJ-02 →</span>Gobernanza DS</a></nav>
+  </section>
+
+  <!-- ═════ PRJ-02 GOBERNANZA ═════ -->
+  <section class="view" data-view="gobernanza" data-crumb="registro / prj-02 gobernanza" hidden>
+    <div class="stack">
+      <div class="eyebrow mono"><span class="id">PRJ-02</span><span>Caso breve</span><span class="pill p-concept">Concepto</span></div>
+      <h1>Gobernanza de Design Systems</h1>
+      <p class="lede">Una propuesta para detectar inconsistencias, deuda visual y problemas de adopción en productos construidos sobre librerías de terceros.</p>
+    </div>
+    <p class="read">Diseñé el concepto de una plataforma para diseñadores y equipos frontend que audita componentes, tokens, variaciones, overrides y accesibilidad, y convierte hallazgos técnicos en acciones de gobernanza comprensibles.</p>
+    <div class="sec">
+      <h2>Qué audita</h2>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Check</th><th>Pregunta que responde</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">components</td><td>¿Qué componentes de la librería se usan, y cuántos se reemplazaron por versiones propias?</td></tr>
+          <tr><td class="mono">tokens</td><td>¿Dónde hay valores sueltos en lugar de tokens?</td></tr>
+          <tr><td class="mono">variants</td><td>¿Qué variaciones existen y cuáles nadie usa?</td></tr>
+          <tr><td class="mono">overrides</td><td>¿Qué estilos sobrescriben la librería y con qué frecuencia?</td></tr>
+          <tr><td class="mono">a11y</td><td>¿Qué problemas de accesibilidad introducen esas modificaciones?</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Preguntas de ejemplo para el diseño de la vista; ajustar al alcance real del concepto.</p>
+    </div>
+    <div class="tags"><span class="tag">Design Systems</span><span class="tag">UX de productos B2B</span><span class="tag">Visualización de información</span><span class="tag">Gobernanza</span></div>
+    <nav class="pager" aria-label="Siguiente nodo"><a href="#cerebro-arena"><span class="mono">← PRJ-01</span>Cerebro Arena</a><a href="#municipal"><span class="mono">PRJ-03 →</span>Producto municipal</a></nav>
+  </section>
+
+  <!-- ═════ PRJ-03 MUNICIPAL ═════ -->
+  <section class="view" data-view="municipal" data-crumb="registro / prj-03 municipal" hidden>
+    <div class="stack">
+      <div class="eyebrow mono"><span class="id">PRJ-03</span><span>Caso breve</span><span class="pill p-conf">Confidencial</span></div>
+      <h1>Producto municipal</h1>
+      <p class="lede">Estandarización de interfaces y flujos para procesos administrativos complejos.</p>
+    </div>
+    <div class="access"><p><b>Acceso limitado.</b> Por confidencialidad, este caso usa información anonimizada y una selección limitada de artefactos.</p></div>
+    <p class="read">Trabajé en la mejora de módulos municipales de gestión de funcionarios, remuneraciones, tesorería, conciliación y documentación digital. Mi aporte se concentró en ordenar flujos, definir patrones reutilizables y mejorar la coherencia entre diseño e implementación.</p>
+    <div class="shot" aria-label="Ejemplo de tabla anonimizada">
+      <div class="shot-row h"><span>Funcionario</span><span>Unidad</span><span>Monto</span><span>Estado</span></div>
+      <div class="shot-row"><span><span class="redact">Nombre Apellido</span></span><span>Tesorería</span><span><span class="redact">$000.000</span></span><span class="pill p-ok">Conciliado</span></div>
+      <div class="shot-row"><span><span class="redact">Nombre Apellido Ap</span></span><span>Remuneraciones</span><span><span class="redact">$0.000.000</span></span><span class="pill p-warn">Pendiente</span></div>
+      <div class="shot-row"><span><span class="redact">Nombre Ap</span></span><span>Personal</span><span><span class="redact">$000.000</span></span><span class="pill p-ok">Conciliado</span></div>
+    </div>
+    <p class="note">La redacción como recurso visual: así se mostrarían las capturas reales.</p>
+    <div class="tags"><span class="tag">UI Design</span><span class="tag">Flujos operacionales</span><span class="tag">Design Systems</span><span class="tag">Accesibilidad</span><span class="tag">Handoff</span></div>
+    <nav class="pager" aria-label="Siguiente nodo"><a href="#gobernanza"><span class="mono">← PRJ-02</span>Gobernanza DS</a><a href="#perfil"><span class="mono">OPR-01 →</span>Perfil</a></nav>
+  </section>
+
+  <!-- ═════ OPR-01 PERFIL ═════ -->
+  <section class="view" data-view="perfil" data-crumb="operador / perfil" hidden>
+    <div class="stack">
+      <div class="eyebrow mono"><span class="id">OPR-01</span><span>Operador</span></div>
+      <h1>Diseño en la intersección entre interfaz y sistema.</h1>
+    </div>
+    <div class="read stack">
+      <p>Soy diseñador de interfaces y me interesa lo que ocurre detrás de una pantalla: las reglas, los componentes, los estados y las decisiones que permiten que un producto sea coherente.</p>
+      <p>Mi experiencia se ha desarrollado en productos con procesos complejos, donde diseñar una pantalla aislada no es suficiente. Organizo flujos, defino patrones reutilizables, documento criterios y colaboro con desarrollo para que la experiencia implementada conserve la intención del diseño.</p>
+    </div>
+    <div class="sec">
+      <h2>Reglas del operador</h2>
+      <ol class="rules">
+        <li>La interfaz debe representar el estado real del sistema, no ocultar inconsistencias.</li>
+        <li>La reutilización funciona mejor cuando los componentes nacen de reglas y estados compartidos.</li>
+        <li>La IA aporta más valor cuando opera dentro de límites comprobables y sus resultados pueden evaluarse.</li>
+      </ol>
+    </div>
+    <dl class="meta">
+      <dt>Profundizando en</dt><dd>Sistemas de diseño · arquitectura de componentes · accesibilidad · frontend · IA aplicada de forma verificable</dd>
+      <dt>Busca</dt><dd>Equipos donde el diseño participe en la construcción del sistema, no solamente en su capa visual</dd>
+    </dl>
+    <nav class="pager" aria-label="Siguiente nodo"><a href="#municipal"><span class="mono">← PRJ-03</span>Producto municipal</a><a href="#contacto"><span class="mono">OPR-02 →</span>Canal abierto</a></nav>
+  </section>
+
+  <!-- ═════ OPR-02 CONTACTO ═════ -->
+  <section class="view" data-view="contacto" data-crumb="operador / canal-abierto" hidden>
+    <div class="stack">
+      <div class="eyebrow mono"><span class="id">OPR-02</span><span>Canal abierto</span><span class="pill p-ok">Disponible</span></div>
+      <h1>¿Construimos productos más claros y coherentes?</h1>
+      <p class="lede">Disponible para oportunidades en diseño de interfaces, sistemas de diseño, Product Design y roles híbridos entre diseño y frontend.</p>
+    </div>
+    <dl class="meta">
+      <dt>Correo</dt><dd><div class="contact-row"><span class="pending" id="mail">[agregar correo profesional]</span><button class="copy" id="copyMail">Copiar</button></div></dd>
+      <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/francisco-rodway/" target="_blank" rel="noopener">linkedin.com/in/francisco-rodway</a></dd>
+      <dt>CV</dt><dd><span class="pending">[subir CV en PDF]</span></dd>
+    </dl>
+  </section>
+
+  </main>
+</div>
+
+<div class="pal-bg" id="pal" hidden>
+  <div class="pal" role="dialog" aria-modal="true" aria-label="Buscar nodo">
+    <label for="palInput" class="mono" style="position:absolute;left:-9999px">Buscar nodo</label>
+    <input id="palInput" type="text" placeholder="Buscar nodo, proyecto o sección…" autocomplete="off">
+    <ul id="palList"></ul>
+    <div class="pal-foot mono">↑↓ navegar · Enter abrir · Esc cerrar</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const views=[...document.querySelectorAll('.view')];
+  const navLinks=[...document.querySelectorAll('.nav a:not([data-sec])')];
+  const crumb=document.getElementById('crumb');
+  const side=document.getElementById('side'), menuBtn=document.getElementById('menuBtn');
+  const names=new Set(views.map(v=>v.dataset.view));
+
+  function show(){
+    let h=location.hash.slice(1); if(!names.has(h)) h='indice';
+    views.forEach(v=>v.hidden=v.dataset.view!==h);
+    navLinks.forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+    const v=views.find(v=>v.dataset.view===h);
+    crumb.innerHTML='francisco-rodway / <b>'+v.dataset.crumb+'</b>';
+    document.getElementById('caseToc').hidden=h!=='cerebro-arena';
+    side.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false');
+  }
+  window.addEventListener('hashchange',()=>{show();window.scrollTo(0,0)});
+  show();
+
+  document.querySelectorAll('[data-sec]').forEach(a=>a.addEventListener('click',e=>{
+    e.preventDefault();
+    if(location.hash!=='#cerebro-arena'){location.hash='cerebro-arena'}
+    setTimeout(()=>document.getElementById(a.dataset.sec).scrollIntoView({behavior:'smooth'}),30);
+    side.classList.remove('open');
+  }));
+  menuBtn.addEventListener('click',()=>{const o=side.classList.toggle('open');menuBtn.setAttribute('aria-expanded',o)});
+
+  // Registro: filtros y filas clicables
+  document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.filter').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    document.querySelectorAll('#regTable tbody tr').forEach(r=>r.hidden=!(b.dataset.f==='all'||r.dataset.type===b.dataset.f));
+  }));
+  document.querySelectorAll('tr.row-link').forEach(r=>r.addEventListener('click',e=>{if(e.target.tagName!=='A')location.hash=r.dataset.href}));
+
+  // Pipeline
+  const nodes=[
+    ['Motor','Representa el estado de la partida y resuelve las reglas. Fuente de verdad determinista.','p-val','Validado'],
+    ['Acciones legales','Determina qué decisiones están disponibles en cada momento. Hoy está distribuida entre motor, interfaz y estrategia.','p-warn','En consolidación'],
+    ['Estrategia','Selecciona una acción válida según un objetivo. Solo elige entre acciones permitidas.','p-ok','Implementado'],
+    ['Runner','Ejecuta la partida paso a paso. La versión reproducible es parte de DAR Core v1.','p-ok','Implementado'],
+    ['Registro','Conserva acciones, estados y resultados de cada partida.','p-ok','Implementado'],
+    ['Replay y certificación','Reproduce y verifica una partida a partir de su registro.','p-next','Próxima etapa'],
+    ['Interfaz','Traduce el sistema en información y controles comprensibles.','p-val','En desarrollo']
+  ];
+  const track=document.getElementById('pipe'), det=document.getElementById('pipeDetail');
+  nodes.forEach((n,i)=>{
+    if(i) {const a=document.createElement('span');a.className='arrow';a.setAttribute('aria-hidden','true');track.appendChild(a)}
+    const b=document.createElement('button');b.className='node'+(n[2]==='p-next'?' is-next':'');b.type='button';
+    b.innerHTML='<span class="mono">N-0'+(i+1)+'</span><b>'+n[0]+'</b><span class="pill '+n[2]+'">'+n[3]+'</span>';
+    b.addEventListener('click',()=>sel(i));track.appendChild(b);
+  });
+  function sel(i){
+    track.querySelectorAll('.node').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+    const n=nodes[i];
+    det.innerHTML='<h3>N-0'+(i+1)+' · '+n[0]+'</h3><span class="pill '+n[2]+'">'+n[3]+'</span><p class="note">'+n[1]+'</p>';
+  }
+  sel(0);
+
+  // Copiar correo
+  document.getElementById('copyMail').addEventListener('click',e=>{
+    const t=document.getElementById('mail').textContent;
+    navigator.clipboard?.writeText(t).then(()=>{e.target.textContent='Copiado'},()=>{const r=document.createRange();r.selectNodeContents(document.getElementById('mail'));const s=getSelection();s.removeAllRanges();s.addRange(r)});
+  });
+
+  // Paleta de comandos
+  const items=[
+    ['SYS-00','Índice','indice'],['SYS-01','Capacidades','capacidades'],['SYS-02','Fundamentos','fundamentos'],
+    ['PRJ-00','Registro de proyectos','registro'],['PRJ-01','Cerebro Arena','cerebro-arena'],
+    ['ADR','Decisiones · Cerebro Arena','cerebro-arena','ca-decisiones'],['TEST','Validación · Cerebro Arena','cerebro-arena','ca-validacion'],
+    ['PRJ-02','Gobernanza de Design Systems','gobernanza'],['PRJ-03','Producto municipal','municipal'],
+    ['OPR-01','Perfil','perfil'],['OPR-02','Canal abierto · contacto','contacto']
+  ];
+  const pal=document.getElementById('pal'), inp=document.getElementById('palInput'), list=document.getElementById('palList');
+  let cur=0, shown=items;
+  function render(){
+    const q=inp.value.toLowerCase().trim();
+    shown=items.filter(it=>(it[0]+' '+it[1]).toLowerCase().includes(q));
+    cur=Math.min(cur,Math.max(shown.length-1,0));
+    list.innerHTML=shown.length?shown.map((it,i)=>'<li><a href="#'+it[2]+'" data-i="'+i+'" class="'+(i===cur?'on':'')+'"><span class="mono">'+it[0]+'</span>'+it[1]+'</a></li>').join(''):'<li class="note" style="padding:12px">Ningún nodo coincide. Prueba con “caso” o “PRJ”.</li>';
+  }
+  function go(it){close();location.hash=it[2];if(it[3])setTimeout(()=>document.getElementById(it[3]).scrollIntoView(),40)}
+  function open(){pal.hidden=false;inp.value='';cur=0;render();inp.focus()}
+  function close(){pal.hidden=true}
+  document.getElementById('searchBtn').addEventListener('click',open);
+  pal.addEventListener('click',e=>{if(e.target===pal)close();const a=e.target.closest('a[data-i]');if(a){e.preventDefault();go(shown[+a.dataset.i])}});
+  inp.addEventListener('input',()=>{cur=0;render()});
+  document.addEventListener('keydown',e=>{
+    if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();pal.hidden?open():close();return}
+    if(pal.hidden)return;
+    if(e.key==='Escape')close();
+    else if(e.key==='ArrowDown'){e.preventDefault();cur=(cur+1)%Math.max(shown.length,1);render()}
+    else if(e.key==='ArrowUp'){e.preventDefault();cur=(cur-1+shown.length)%Math.max(shown.length,1);render()}
+    else if(e.key==='Enter'&&shown[cur]){e.preventDefault();go(shown[cur])}
+  });
+})();
+</script>
+</body></html>
