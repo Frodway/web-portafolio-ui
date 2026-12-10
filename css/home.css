@@ -250,7 +250,8 @@ a { color: inherit; text-decoration: none; }
   justify-content: space-between;
   gap: 40px;
 }
-.rule-icon { color: #e5e5e5; max-width: 100%; height: auto; margin-left: 20px; }
+.rule { --icon-bg: var(--bg); --icon-stroke: #e5e5e5; }
+.rule-icon { display: block; width: 120px; height: 120px; max-width: 100%; margin-left: 12px; }
 .rule-text { display: flex; flex-direction: column; gap: 8px; }
 .rule h3 { margin: 0; font-size: 22px; font-weight: 600; }
 .rule p { margin: 0; font-size: clamp(1.05rem, 0.95rem + 0.3vw, 1.3rem); line-height: 1.6; color: var(--text-muted); }
