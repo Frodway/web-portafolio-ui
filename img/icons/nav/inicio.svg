@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ic ic-home" viewBox="0 0 24 24" width="24" height="24" role="img" aria-label="Inicio">
+<style>svg.ic *{stroke:var(--icon-color,#E6E9EF)}
+svg.ic g,svg.ic path,svg.ic circle,svg.ic rect{transform-box:fill-box}
+@media (prefers-reduced-motion:reduce){svg.ic *{animation:none!important}}
+:is(svg.ic-home:hover, :hover > svg.ic-home, a:hover svg.ic-home, button:hover svg.ic-home, svg.ic-home.is-playing) .house{animation:home-hop .55s cubic-bezier(.34,1.56,.64,1)}
+:is(svg.ic-home:hover, :hover > svg.ic-home, a:hover svg.ic-home, button:hover svg.ic-home, svg.ic-home.is-playing) .roof{stroke-dasharray:24;animation:home-roof .6s cubic-bezier(.65,0,.35,1)}
+:is(svg.ic-home:hover, :hover > svg.ic-home, a:hover svg.ic-home, button:hover svg.ic-home, svg.ic-home.is-playing) .door{transform-origin:50% 100%;animation:home-door .6s cubic-bezier(.34,1.56,.64,1)}
+@keyframes home-hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-1.5px)}}
+@keyframes home-roof{0%{stroke-dashoffset:24}100%{stroke-dashoffset:0}}
+@keyframes home-door{0%{transform:scaleY(.2)}100%{transform:scaleY(1)}}</style>
+<g class="house"><path class="roof" d="M3.5 10.5 12 3.5l8.5 7" fill="none" stroke="#E6E9EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5.5 9v10.5a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9" fill="none" stroke="#E6E9EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="door" d="M10 20.5v-4.5a2 2 0 0 1 4 0v4.5" fill="none" stroke="#E6E9EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>

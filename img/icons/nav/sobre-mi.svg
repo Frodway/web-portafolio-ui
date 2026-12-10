@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ic ic-person" viewBox="0 0 24 24" width="24" height="24" role="img" aria-label="Sobre mí">
+<style>svg.ic *{stroke:var(--icon-color,#E6E9EF)}
+svg.ic g,svg.ic path,svg.ic circle,svg.ic rect{transform-box:fill-box}
+@media (prefers-reduced-motion:reduce){svg.ic *{animation:none!important}}
+:is(svg.ic-person:hover, :hover > svg.ic-person, a:hover svg.ic-person, button:hover svg.ic-person, svg.ic-person.is-playing) .arm-l{transform-origin:100% 100%;animation:arm-l .7s cubic-bezier(.65,0,.35,1)}
+:is(svg.ic-person:hover, :hover > svg.ic-person, a:hover svg.ic-person, button:hover svg.ic-person, svg.ic-person.is-playing) .arm-r{transform-origin:0% 100%;animation:arm-r .7s cubic-bezier(.65,0,.35,1)}
+:is(svg.ic-person:hover, :hover > svg.ic-person, a:hover svg.ic-person, button:hover svg.ic-person, svg.ic-person.is-playing) .head{animation:head .7s cubic-bezier(.65,0,.35,1)}
+@keyframes arm-l{0%,100%{transform:rotate(0)}30%,60%{transform:rotate(22deg)}}
+@keyframes arm-r{0%,100%{transform:rotate(0)}30%,60%{transform:rotate(-22deg)}}
+@keyframes head{0%,100%{transform:translateY(0)}30%,60%{transform:translateY(-1.25px)}}</style>
+<g class="body"><circle class="head" cx="12" cy="4.5" r="1.75" fill="none" stroke="#E6E9EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="arm-l" d="M12 9.5c-2.4 0-4.7-.3-7-1" fill="none" stroke="#E6E9EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="arm-r" d="M12 9.5c2.4 0 4.7-.3 7-1" fill="none" stroke="#E6E9EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 9.5V14m0 0-3.5 6.5M12 14l3.5 6.5" fill="none" stroke="#E6E9EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>

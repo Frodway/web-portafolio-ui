@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ic ic-case" viewBox="0 0 24 24" width="24" height="24" role="img" aria-label="Trabajo">
+<style>svg.ic *{stroke:var(--icon-color,#E6E9EF)}
+svg.ic g,svg.ic path,svg.ic circle,svg.ic rect{transform-box:fill-box}
+@media (prefers-reduced-motion:reduce){svg.ic *{animation:none!important}}
+:is(svg.ic-case:hover, :hover > svg.ic-case, a:hover svg.ic-case, button:hover svg.ic-case, svg.ic-case.is-playing) .case{transform-origin:50% 100%;animation:case-tilt .7s cubic-bezier(.65,0,.35,1)}
+:is(svg.ic-case:hover, :hover > svg.ic-case, a:hover svg.ic-case, button:hover svg.ic-case, svg.ic-case.is-playing) .handle{animation:case-handle .7s cubic-bezier(.34,1.56,.64,1)}
+@keyframes case-tilt{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}55%{transform:rotate(4deg)}80%{transform:rotate(-1.5deg)}}
+@keyframes case-handle{0%,100%{transform:translateY(0)}30%{transform:translateY(-1.5px)}}</style>
+<g class="case"><path class="handle" d="M9 7.5v-2A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5v2" fill="none" stroke="#E6E9EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="3" y="7.5" width="18" height="12.5" rx="2" fill="none" stroke="#E6E9EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="belt" d="M3 12.5h18" fill="none" stroke="#E6E9EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>

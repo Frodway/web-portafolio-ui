@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ic ic-phone" viewBox="0 0 24 24" width="24" height="24" role="img" aria-label="Contacto">
+<style>svg.ic *{stroke:var(--icon-color,#E6E9EF)}
+svg.ic g,svg.ic path,svg.ic circle,svg.ic rect{transform-box:fill-box}
+@media (prefers-reduced-motion:reduce){svg.ic *{animation:none!important}}
+:is(svg.ic-phone:hover, :hover > svg.ic-phone, a:hover svg.ic-phone, button:hover svg.ic-phone, svg.ic-phone.is-playing) .handset{transform-origin:30% 70%;animation:ring .6s cubic-bezier(.65,0,.35,1)}
+:is(svg.ic-phone:hover, :hover > svg.ic-phone, a:hover svg.ic-phone, button:hover svg.ic-phone, svg.ic-phone.is-playing) .ln{stroke-dasharray:7;animation:ln .5s cubic-bezier(.65,0,.35,1) both}
+:is(svg.ic-phone:hover, :hover > svg.ic-phone, a:hover svg.ic-phone, button:hover svg.ic-phone, svg.ic-phone.is-playing) .ln2{animation-delay:.08s}
+:is(svg.ic-phone:hover, :hover > svg.ic-phone, a:hover svg.ic-phone, button:hover svg.ic-phone, svg.ic-phone.is-playing) .ln3{animation-delay:.16s}
+@keyframes ring{0%,100%{transform:rotate(0)}15%,45%{transform:rotate(-10deg)}30%,60%{transform:rotate(8deg)}75%{transform:rotate(-3deg)}}
+@keyframes ln{0%{stroke-dashoffset:7}100%{stroke-dashoffset:0}}</style>
+<path class="handset" d="M8.2 4.5H6.1a2 2 0 0 0-2 2.1c.3 7.1 6.2 13 13.3 13.3a2 2 0 0 0 2.1-2v-2.1a1 1 0 0 0-.7-1l-2.7-.9a1 1 0 0 0-1 .25l-1.3 1.3a10 10 0 0 1-4.9-4.9l1.3-1.3a1 1 0 0 0 .25-1l-.9-2.7a1 1 0 0 0-1-.7Z" fill="none" stroke="#E6E9EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="ln ln1" d="M14 4h6" fill="none" stroke="#E6E9EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path class="ln ln2" d="M15.5 7.5H20" fill="none" stroke="#E6E9EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path class="ln ln3" d="M17 11h3" fill="none" stroke="#E6E9EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
