@@ -107,8 +107,8 @@ a { color: inherit; text-decoration: none; }
   padding: 84px 84px 48px;
   /* Foto exportada de Figma; el degradado es el respaldo si falta */
   background:
-    linear-gradient(180deg, rgba(10, 10, 10, 0.45) 0%, rgba(10, 10, 10, 0.15) 45%, rgba(10, 10, 10, 0) 70%),
-    url("../img/hero-campo.jpg") center / cover no-repeat,
+    linear-gradient(180deg, rgba(10, 10, 10, 0.5) 0%, rgba(10, 10, 10, 0.3) 50%, rgba(10, 10, 10, 0) 78%),
+    url("../img/hero-campo.jpg") center bottom / cover no-repeat,
     linear-gradient(180deg, #5d84b4 0%, #9db6cf 40%, #5b6f4a 62%, #6f8a4c 100%);
 }
 
