@@ -274,19 +274,17 @@
       var first = document.querySelector('.arq .node[data-node="N-01"]');
       if (first) select(first);
       var links = document.querySelectorAll(".case-toc a");
-      if ("IntersectionObserver" in window && links.length) {
-        var map = {};
-        links.forEach(function (a) { map[a.getAttribute("href").slice(1)] = a; });
-        var io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (en) {
-            if (en.isIntersecting) {
-              links.forEach(function (a) { a.classList.remove("is-current"); a.removeAttribute("aria-current"); });
-              var a = map[en.target.id]; if (a) { a.classList.add("is-current"); a.setAttribute("aria-current", "true"); }
-            }
-          });
-        }, { rootMargin: "-20% 0px -70% 0px" });
-        document.querySelectorAll(".case-section").forEach(function (sec) { io.observe(sec); });
+      var secs = document.querySelectorAll(".case-section");
+      function spy() {
+        var line = window.innerHeight * 0.35, current = secs[0];
+        secs.forEach(function (sec) { if (sec.getBoundingClientRect().top <= line) current = sec; });
+        links.forEach(function (a) {
+          var on = a.getAttribute("href") === "#" + current.id;
+          a.classList.toggle("is-current", on);
+          if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+        });
       }
+      if (links.length) { window.addEventListener("scroll", spy, { passive: true }); spy(); }
     })();
   </script>
 </body>
