@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cerebro Arena: diseño de una plataforma para desarrollar y validar un juego de cartas complejo.">
+  <title>Cerebro Arena | Francisco Rodway</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+
+  <aside class="sidebar">
+    <a class="profile" href="index.html">
+      <img class="profile-avatar" src="img/avatar.png" alt="" width="36" height="36" onerror="this.src='img/yo.png'">
+      <span class="profile-text">
+        <span class="profile-name">Francisco Rodway</span>
+        <span class="profile-role">Diseñador de interfaces</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Navegación principal">
+      <a class="nav-item" href="index.html">
+        <svg xmlns="http://www.w3.org/2000/svg" class="ic ic-home" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><style>svg.ic *{stroke:var(--icon-color,#E6E9EF)}svg.ic g,svg.ic path,svg.ic circle,svg.ic rect{transform-box:fill-box}@media (prefers-reduced-motion:reduce){svg.ic *{animation:none!important}}:is(svg.ic-home:hover, :hover > svg.ic-home, a:hover svg.ic-home, button:hover svg.ic-home, svg.ic-home.is-playing) .house{animation:home-hop .55s cubic-bezier(.34,1.56,.64,1)}:is(svg.ic-home:hover, :hover > svg.ic-home, a:hover svg.ic-home, button:hover svg.ic-home, svg.ic-home.is-playing) .roof{stroke-dasharray:24;animation:home-roof .6s cubic-bezier(.65,0,.35,1)}:is(svg.ic-home:hover, :hover > svg.ic-home, a:hover svg.ic-home, button:hover svg.ic-home, svg.ic-home.is-playing) .door{transform-origin:50% 100%;animation:home-door .6s cubic-bezier(.34,1.56,.64,1)}@keyframes home-hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-1.5px)}}@keyframes home-roof{0%{stroke-dashoffset:24}100%{stroke-dashoffset:0}}@keyframes home-door{0%{transform:scaleY(.2)}100%{transform:scaleY(1)}}</style><g class="house"><path class="roof" d="M3.5 10.5 12 3.5l8.5 7" fill="none" stroke="#E6E9EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 9v10.5a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9" fill="none" stroke="#E6E9EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path class="door" d="M10 20.5v-4.5a2 2 0 0 1 4 0v4.5" fill="none" stroke="#E6E9EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+        Inicio
+      </a>
+      <a class="nav-item" href="sobre-mi.html">
+        <svg xmlns="http://www.w3.org/2000/svg" class="ic ic-person" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><style>svg.ic *{stroke:var(--icon-color,#E6E9EF)}svg.ic g,svg.ic path,svg.ic circle,svg.ic rect{transform-box:fill-box}@media (prefers-reduced-motion:reduce){svg.ic *{animation:none!important}}:is(svg.ic-person:hover, :hover > svg.ic-person, a:hover svg.ic-person, button:hover svg.ic-person, svg.ic-person.is-playing) .arm-l{transform-origin:100% 100%;animation:arm-l .7s cubic-bezier(.65,0,.35,1)}:is(svg.ic-person:hover, :hover > svg.ic-person, a:hover svg.ic-person, button:hover svg.ic-person, svg.ic-person.is-playing) .arm-r{transform-origin:0% 100%;animation:arm-r .7s cubic-bezier(.65,0,.35,1)}:is(svg.ic-person:hover, :hover > svg.ic-person, a:hover svg.ic-person, button:hover svg.ic-person, svg.ic-person.is-playing) .head{animation:head .7s cubic-bezier(.65,0,.35,1)}@keyframes arm-l{0%,100%{transform:rotate(0)}30%,60%{transform:rotate(22deg)}}@keyframes arm-r{0%,100%{transform:rotate(0)}30%,60%{transform:rotate(-22deg)}}@keyframes head{0%,100%{transform:translateY(0)}30%,60%{transform:translateY(-1.25px)}}</style><g class="body"><circle class="head" cx="12" cy="4.5" r="1.75" fill="none" stroke="#E6E9EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path class="arm-l" d="M12 9.5c-2.4 0-4.7-.3-7-1" fill="none" stroke="#E6E9EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path class="arm-r" d="M12 9.5c2.4 0 4.7-.3 7-1" fill="none" stroke="#E6E9EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 9.5V14m0 0-3.5 6.5M12 14l3.5 6.5" fill="none" stroke="#E6E9EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+        Sobre mí
+      </a>
+      <a class="nav-item is-active" href="trabajos.html">
+        <svg xmlns="http://www.w3.org/2000/svg" class="ic ic-case" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><style>svg.ic *{stroke:var(--icon-color,#E6E9EF)}svg.ic g,svg.ic path,svg.ic circle,svg.ic rect{transform-box:fill-box}@media (prefers-reduced-motion:reduce){svg.ic *{animation:none!important}}:is(svg.ic-case:hover, :hover > svg.ic-case, a:hover svg.ic-case, button:hover svg.ic-case, svg.ic-case.is-playing) .case{transform-origin:50% 100%;animation:case-tilt .7s cubic-bezier(.65,0,.35,1)}:is(svg.ic-case:hover, :hover > svg.ic-case, a:hover svg.ic-case, button:hover svg.ic-case, svg.ic-case.is-playing) .handle{animation:case-handle .7s cubic-bezier(.34,1.56,.64,1)}@keyframes case-tilt{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}55%{transform:rotate(4deg)}80%{transform:rotate(-1.5deg)}}@keyframes case-handle{0%,100%{transform:translateY(0)}30%{transform:translateY(-1.5px)}}</style><g class="case"><path class="handle" d="M9 7.5v-2A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5v2" fill="none" stroke="#E6E9EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="7.5" width="18" height="12.5" rx="2" fill="none" stroke="#E6E9EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path class="belt" d="M3 12.5h18" fill="none" stroke="#E6E9EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+        Trabajos
+      </a>
+    </nav>
+
+    <a class="nav-item nav-contact" href="https://www.linkedin.com/in/francisco-rodway/" target="_blank" rel="noopener">
+      <svg xmlns="http://www.w3.org/2000/svg" class="ic ic-phone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><style>svg.ic *{stroke:var(--icon-color,#E6E9EF)}svg.ic g,svg.ic path,svg.ic circle,svg.ic rect{transform-box:fill-box}@media (prefers-reduced-motion:reduce){svg.ic *{animation:none!important}}:is(svg.ic-phone:hover, :hover > svg.ic-phone, a:hover svg.ic-phone, button:hover svg.ic-phone, svg.ic-phone.is-playing) .handset{transform-origin:30% 70%;animation:ring .6s cubic-bezier(.65,0,.35,1)}:is(svg.ic-phone:hover, :hover > svg.ic-phone, a:hover svg.ic-phone, button:hover svg.ic-phone, svg.ic-phone.is-playing) .ln{stroke-dasharray:7;animation:ln .5s cubic-bezier(.65,0,.35,1) both}:is(svg.ic-phone:hover, :hover > svg.ic-phone, a:hover svg.ic-phone, button:hover svg.ic-phone, svg.ic-phone.is-playing) .ln2{animation-delay:.08s}:is(svg.ic-phone:hover, :hover > svg.ic-phone, a:hover svg.ic-phone, button:hover svg.ic-phone, svg.ic-phone.is-playing) .ln3{animation-delay:.16s}@keyframes ring{0%,100%{transform:rotate(0)}15%,45%{transform:rotate(-10deg)}30%,60%{transform:rotate(8deg)}75%{transform:rotate(-3deg)}}@keyframes ln{0%{stroke-dashoffset:7}100%{stroke-dashoffset:0}}</style><path class="handset" d="M8.2 4.5H6.1a2 2 0 0 0-2 2.1c.3 7.1 6.2 13 13.3 13.3a2 2 0 0 0 2.1-2v-2.1a1 1 0 0 0-.7-1l-2.7-.9a1 1 0 0 0-1 .25l-1.3 1.3a10 10 0 0 1-4.9-4.9l1.3-1.3a1 1 0 0 0 .25-1l-.9-2.7a1 1 0 0 0-1-.7Z" fill="none" stroke="#E6E9EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path class="ln ln1" d="M14 4h6" fill="none" stroke="#E6E9EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path class="ln ln2" d="M15.5 7.5H20" fill="none" stroke="#E6E9EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path class="ln ln3" d="M17 11h3" fill="none" stroke="#E6E9EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Conversemos
+    </a>
+  </aside>
+
+  <main class="main main--case">
+    <nav class="breadcrumb" aria-label="Ruta"><a href="index.html">inicio</a> / <a href="trabajos.html">Trabajos</a> / <span aria-current="page">Cerebro Arena</span></nav>
+
+    <header class="case-head">
+      <div class="case-tags">
+        <span class="status status--progress"><i aria-hidden="true"></i>En desarrollo</span>
+        <span class="case-type">Producto funcional</span>
+      </div>
+      <h1>Cerebro Arena</h1>
+      <p>Diseño de una plataforma para desarrollar y validar un juego de cartas complejo, sin depender de que haya otros jugadores disponibles.</p>
+    </header>
+
+    <figure class="case-hero">
+      <img src="img/cerebro-arena/tablero.webp" width="1988" height="653" alt="Tablero de Cerebro Arena: mesa de juego en un claro de tierra, con la mano del jugador abajo, el mazo rival arriba y el panel DeckLab a la derecha indicando que es el turno del jugador.">
+    </figure>
+
+    <dl class="case-meta">
+      <div><dt>Rol</dt><dd>Product Designer y creador del producto</dd></div>
+      <div><dt>Responsable de</dt><dd>Definición de producto, arquitectura de experiencia, interfaz, sistema visual, especificaciones, validación y dirección de implementación</dd></div>
+      <div><dt>Plataforma</dt><dd>Web local</dd></div>
+    </dl>
+
+    <p class="case-question">¿Cómo puedo probar un mazo de forma consistente cuando jugar contra otra persona no siempre es posible?</p>
+
+    <div class="case-body">
+      <nav class="case-toc" aria-label="Secciones del caso">
+        <ol>
+          <li><a href="#problema">01 Problema</a></li>
+          <li><a href="#alcance">02 Alcance</a></li>
+          <li><a href="#enfoque">03 Enfoque</a></li>
+          <li><a href="#arquitectura">04 Arquitectura</a></li>
+          <li><a href="#decisiones">05 Decisiones</a></li>
+          <li><a href="#interfaz">06 Interfaz</a></li>
+          <li><a href="#validacion">07 Validación</a></li>
+          <li><a href="#resultado">08 Resultado</a></li>
+        </ol>
+      </nav>
+
+      <div class="case-content">
+        <section class="case-section" id="problema">
+          <h2><span>01</span>Problema</h2>
+          <p>Probar un mazo competitivo requiere repetir partidas, enfrentar estrategias distintas y observar cómo responde cada decisión. En la práctica depende de encontrar jugadores, coordinar horarios y registrar resultados a mano que muchas veces no son comparables.</p>
+          <p>Una mesa virtual permite representar cartas, pero no comprende las reglas, no toma decisiones y no explica por qué una partida terminó de cierta forma. El desafío no era digitalizar el tablero, sino construir una base capaz de:</p>
+          <ul class="reqs">
+            <li><b>REQ-1</b>Representar correctamente el estado de una partida</li>
+            <li><b>REQ-2</b>Aplicar reglas de forma consistente</li>
+            <li><b>REQ-3</b>Permitir que un bot tome acciones válidas</li>
+            <li><b>REQ-4</b>Repetir escenarios bajo las mismas condiciones</li>
+            <li><b>REQ-5</b>Registrar evidencia útil para analizar mazos y estrategias</li>
+          </ul>
+        </section>
+
+        <section class="case-section" id="alcance">
+          <h2><span>02</span>Alcance</h2>
+          <p>Cerebro Arena es un laboratorio de pruebas para jugadores y creadores de mazos: configurar dos mazos, ejecutar partidas manuales o automatizadas y revisar resultados reproducibles. Para que la idea no creciera sin control, prioricé una vertical verificable.</p>
+          <figure class="shot shot--pending"><span>Captura del constructor de mazos</span></figure>
+          <ul class="stats">
+          <li class="stat"><svg class="stat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 15 9m-4-4 6-1-1 6M19 19 9 9m4-4-6-1 1 6"/></svg><span class="stat-label">Enfrentamiento</span><span class="stat-value">Guerrero vs. Sacerdote</span></li>
+          <li class="stat"><svg class="stat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 20 8.5 12 13 4 8.5z"/><path d="M4 12.5 12 17l8-4.5M4 16.5 12 21l8-4.5"/></svg><span class="stat-label">Mazo principal</span><span class="stat-value">50 cartas</span></li>
+          <li class="stat"><svg class="stat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6 19 10 12 14 5 10z"/><path d="M5 14 12 18l7-4"/></svg><span class="stat-label">Side deck</span><span class="stat-value">15 cartas</span></li>
+          <li class="stat"><svg class="stat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 19 7.5v5c0 4-3 6.6-7 8-4-1.4-7-4-7-8v-5z"/><path d="m9 12 2 2 4-4"/></svg><span class="stat-label">A certificar</span><span class="stat-value">65 cartas únicas</span></li>
+          <li class="stat"><svg class="stat-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.5h16M4 15h16M9.5 4v16"/></svg><span class="stat-label">Catálogo</span><span class="stat-value">1.782 registros</span></li>
+          </ul>
+          <div class="criterion">
+            <span class="badge"><i aria-hidden="true"></i>Criterio de éxito</span>
+            <p>¿Puede el sistema completar partidas válidas, repetirlas y demostrar qué ocurrió?</p>
+          </div>
+        </section>
+
+        <section class="case-section" id="enfoque">
+          <h2><span>03</span>Enfoque</h2>
+          <p>Primero, resolver la complejidad funcional. Un motor determinista: el mismo estado, la misma acción y los mismos datos producen el mismo resultado. Eso permite validar reglas, detectar errores y reproducir partidas.</p>
+          <p>Después, convertir esa capacidad en una experiencia clara. La interfaz ayuda al jugador a entender qué está ocurriendo, qué puede hacer, por qué una acción está o no disponible, cómo cambió el estado y qué aprender del resultado.</p>
+          <div class="shots">
+            <figure class="shot shot--pending"><span>Captura: antes</span></figure>
+            <figure class="shot shot--pending"><span>Captura: después</span></figure>
+          </div>
+        </section>
+
+        <section class="case-section" id="arquitectura">
+          <h2><span>04</span>Arquitectura</h2>
+          <p>Responsabilidades separadas para que reglas, estrategias e interfaz evolucionen sin volverse una sola pieza difícil de mantener. Selecciona un nodo.</p>
+          <div class="arq-wrap">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="-113 -296 1057 448" class="arq" role="group" aria-label="Arquitectura en siete nodos: Motor, Acciones legales, Estrategia, Runner, Registro, Replay y certificación, Interfaz">
+<style>.arq .f{fill:var(--arq-bg,#1b1b1b)}
+.arq .pulse{stroke-dashoffset:414;animation:flow 2.7s linear infinite}
+.arq .p0{animation-delay:0s}.arq .p1{animation-delay:.45s}.arq .p2{animation-delay:.9s}.arq .p3{animation-delay:1.35s}.arq .p4{animation-delay:1.8s}.arq .p5{animation-delay:2.25s}
+@keyframes flow{0%{stroke-dashoffset:414}20%{stroke-dashoffset:224}20.01%,100%{stroke-dashoffset:-30}}
+.arq .gl{animation:bob 3.6s cubic-bezier(.65,0,.35,1) infinite}
+.arq .gl0{animation-delay:0s}.arq .gl1{animation-delay:.3s}.arq .gl2{animation-delay:.6s}.arq .gl3{animation-delay:.9s}.arq .gl4{animation-delay:1.2s}.arq .gl5{animation-delay:1.5s}.arq .gl6{animation-delay:1.8s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.arq .live{animation:blink 1.8s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+.arq .node{cursor:pointer}
+@media (prefers-reduced-motion:reduce){.arq *{animation:none!important}.arq .pulse{display:none}}</style>
+<g fill="none" stroke="#e6e9ef" stroke-width="1.25">
+<polyline class="k" points="0.0,-7.0 138.6,-87.0" fill="none" stroke="#e6e9ef" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/><polyline class="k" points="138.6,-87.0 277.1,-7.0" fill="none" stroke="#e6e9ef" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/><polyline class="k" points="277.1,-7.0 415.7,-87.0" fill="none" stroke="#e6e9ef" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/><polyline class="k" points="415.7,-87.0 554.3,-7.0" fill="none" stroke="#e6e9ef" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/><polyline class="k" points="554.3,-7.0 692.8,-87.0" fill="none" stroke="#e6e9ef" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/><polyline class="k" points="692.8,-87.0 831.4,-7.0" fill="none" stroke="#e6e9ef" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/><polyline class="pulse p0" points="0.0,-7.0 138.6,-87.0" fill="none" stroke="#f5c518" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="14 400"/><polyline class="pulse p1" points="138.6,-87.0 277.1,-7.0" fill="none" stroke="#f5c518" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="14 400"/><polyline class="pulse p2" points="277.1,-7.0 415.7,-87.0" fill="none" stroke="#f5c518" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="14 400"/><polyline class="pulse p3" points="415.7,-87.0 554.3,-7.0" fill="none" stroke="#f5c518" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="14 400"/><polyline class="pulse p4" points="554.3,-7.0 692.8,-87.0" fill="none" stroke="#f5c518" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="14 400"/><polyline class="pulse p5" points="692.8,-87.0 831.4,-7.0" fill="none" stroke="#f5c518" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="14 400"/>
+<g id="nodo-n-02" class="node" data-node="N-02"><polygon class="f" points="65.8,-80.0 138.6,-38.0 138.6,-52.0 65.8,-94.0" fill="#1b1b1b" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round"/><polygon class="f" points="211.3,-80.0 138.6,-38.0 138.6,-52.0 211.3,-94.0" fill="#1b1b1b" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round"/><polygon class="f" points="138.6,-136.0 211.3,-94.0 138.6,-52.0 65.8,-94.0" fill="#1b1b1b" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round"/><polygon class="dot" points="146.4,-89.5 144.4,-88.6 142.2,-88.0 139.8,-87.7 137.3,-87.7 134.9,-88.0 132.7,-88.6 130.8,-89.5 129.2,-90.6 128.2,-91.9 127.6,-93.3 127.6,-94.7 128.2,-96.1 129.2,-97.4 130.8,-98.5 132.7,-99.4 134.9,-100.0 137.3,-100.3 139.8,-100.3 142.2,-100.0 144.4,-99.4 146.4,-98.5 147.9,-97.4 149.0,-96.1 149.5,-94.7 149.5,-93.3 149.0,-91.9 147.9,-90.6" fill="#f5a524" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round"/><g class="gl gl1"><polyline class="d" points="138.6,-94.0 113.0,-125.2" fill="none" stroke="#e6e9ef" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3" opacity="0.6"/><polygon class="f" points="94.4,-134.5 129.0,-114.5 129.0,-144.5 94.4,-164.5" fill="#1b1b1b" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round"/><polygon class="f" points="131.6,-116.0 129.0,-114.5 129.0,-144.5 131.6,-146.0" fill="#1b1b1b" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round"/><polygon class="f" points="97.0,-166.0 131.6,-146.0 129.0,-144.5 94.4,-164.5" fill="#1b1b1b" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round"/><polyline class="k" points="100.5,-153.0 123.0,-140.0" fill="none" stroke="#e6e9ef" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><polyline class="k" points="100.5,-146.0 117.8,-136.0" fill="none" stroke="#e6e9ef" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><polyline class="k" points="100.5,-139.0 121.2,-127.0" fill="none" stroke="#e6e9ef" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<g id="nodo-n-04" class="node" data-node="N-04"><polygon class="f" points="342.9,-80.0 415.7,-38.0 415.7,-52.0 342.9,-94.0" fill="#1b1b1b" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round"/><polygon class="f" points="488.4,-80.0 415.7,-38.0 415.7,-52.0 488.4,-94.0" fill="#1b1b1b" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round"/><polygon class="f" points="415.7,-136.0 488.4,-94.0 415.7,-52.0 342.9,-94.0" fill="#1b1b1b" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round"/><polygon class="dot" points="423.5,-89.5 421.6,-88.6 419.3,-88.0 416.9,-87.7 414.5,-87.7 412.1,-88.0 409.8,-88.6 407.9,-89.5 406.4,-90.6 405.3,-91.9 404.7,-93.3 404.7,-94.7 405.3,-96.1 406.4,-97.4 407.9,-98.5 409.8,-99.4 412.1,-100.0 414.5,-100.3 416.9,-100.3 419.3,-100.0 421.6,-99.4 423.5,-98.5 425.0,-97.4 426.1,-96.1 426.6,-94.7 426.6,-93.3 426.1,-91.9 425.0,-90.6" fill="#4ade80" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round"/><g class="gl gl3"><polyline class="d" points="415.7,-94.0 390.1,-125.2" fill="none" stroke="#e6e9ef" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3" opacity="0.6"/><polygon class="f" points="371.5,-134.5 406.2,-114.5 406.2,-144.5 371.5,-164.5" fill="#1b1b1b" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round"/><polygon class="f" points="408.8,-116.0 406.2,-114.5 406.2,-144.5 408.8,-146.0" fill="#1b1b1b" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round"/><polygon class="f" points="374.1,-166.0 408.8,-146.0 406.2,-144.5 371.5,-164.5" fill="#1b1b1b" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round"/><polyline class="k play" points="384.5,-134.0 384.5,-150.0 395.8,-135.5 384.5,-134.0" fill="none" stroke="#e6e9ef" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<g id="nodo-n-06" class="node" data-node="N-06"><polygon class="f" points="620.1,-80.0 692.8,-38.0 692.8,-52.0 620.1,-94.0" fill="#1b1b1b" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round" stroke-dasharray="4 4"/><polygon class="f" points="765.6,-80.0 692.8,-38.0 692.8,-52.0 765.6,-94.0" fill="#1b1b1b" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round" stroke-dasharray="4 4"/><polygon class="f" points="692.8,-136.0 765.6,-94.0 692.8,-52.0 620.1,-94.0" fill="#1b1b1b" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round" stroke-dasharray="4 4"/><polygon class="f" points="700.6,-89.5 698.7,-88.6 696.5,-88.0 694.1,-87.7 691.6,-87.7 689.2,-88.0 687.0,-88.6 685.0,-89.5 683.5,-90.6 682.4,-91.9 681.9,-93.3 681.9,-94.7 682.4,-96.1 683.5,-97.4 685.0,-98.5 687.0,-99.4 689.2,-100.0 691.6,-100.3 694.1,-100.3 696.5,-100.0 698.7,-99.4 700.6,-98.5 702.2,-97.4 703.2,-96.1 703.8,-94.7 703.8,-93.3 703.2,-91.9 702.2,-90.6" fill="#1b1b1b" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round" stroke-dasharray="4 4"/><g class="gl gl5"><polyline class="d" points="692.8,-94.0 667.3,-125.2" fill="none" stroke="#e6e9ef" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3" opacity="0.6"/><polygon class="f" points="678.1,-131.5 677.8,-134.8 676.9,-138.3 675.5,-141.8 673.5,-145.1 671.2,-148.1 668.7,-150.6 666.0,-152.5 663.3,-153.7 660.7,-154.2 658.4,-153.8 656.5,-152.7 655.0,-150.9 654.2,-148.4 653.8,-145.5 654.2,-142.2 655.0,-138.7 656.5,-135.2 658.4,-131.9 660.7,-128.9 663.3,-126.4 666.0,-124.5 668.7,-123.3 671.2,-122.8 673.5,-123.2 675.5,-124.3 676.9,-126.1 677.8,-128.6" fill="#1b1b1b" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round"/><polyline class="k chk" points="660.8,-141.5 665.1,-134.0 672.0,-140.0" fill="none" stroke="#e6e9ef" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<g id="nodo-n-01" class="node" data-node="N-01"><polygon class="f" points="-72.7,0.0 0.0,42.0 0.0,28.0 -72.7,-14.0" fill="#1b1b1b" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round"/><polygon class="f" points="72.7,0.0 0.0,42.0 0.0,28.0 72.7,-14.0" fill="#1b1b1b" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round"/><polygon class="f" points="0.0,-56.0 72.7,-14.0 0.0,28.0 -72.7,-14.0" fill="#1b1b1b" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round"/><polygon class="dot" points="7.8,-9.5 5.9,-8.6 3.6,-8.0 1.2,-7.7 -1.2,-7.7 -3.6,-8.0 -5.9,-8.6 -7.8,-9.5 -9.3,-10.6 -10.4,-11.9 -11.0,-13.3 -11.0,-14.7 -10.4,-16.1 -9.3,-17.4 -7.8,-18.5 -5.9,-19.4 -3.6,-20.0 -1.2,-20.3 1.2,-20.3 3.6,-20.0 5.9,-19.4 7.8,-18.5 9.3,-17.4 10.4,-16.1 11.0,-14.7 11.0,-13.3 10.4,-11.9 9.3,-10.6" fill="#4fd1e0" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round"/><g class="gl gl0"><polyline class="d" points="0.0,-14.0 -25.5,-45.2" fill="none" stroke="#e6e9ef" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3" opacity="0.6"/><polygon class="f" points="-41.6,-47.0 -22.5,-36.0 -22.5,-58.0 -41.6,-69.0" fill="#1b1b1b" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round"/><polygon class="f" points="-3.5,-47.0 -22.5,-36.0 -22.5,-58.0 -3.5,-69.0" fill="#1b1b1b" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round"/><polygon class="f" points="-22.5,-80.0 -3.5,-69.0 -22.5,-58.0 -41.6,-69.0" fill="#1b1b1b" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round"/></g></g>
+<g id="nodo-n-03" class="node" data-node="N-03"><polygon class="f" points="204.4,0.0 277.1,42.0 277.1,28.0 204.4,-14.0" fill="#1b1b1b" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round"/><polygon class="f" points="349.9,0.0 277.1,42.0 277.1,28.0 349.9,-14.0" fill="#1b1b1b" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round"/><polygon class="f" points="277.1,-56.0 349.9,-14.0 277.1,28.0 204.4,-14.0" fill="#1b1b1b" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round"/><polygon class="dot" points="284.9,-9.5 283.0,-8.6 280.8,-8.0 278.4,-7.7 275.9,-7.7 273.5,-8.0 271.3,-8.6 269.3,-9.5 267.8,-10.6 266.7,-11.9 266.2,-13.3 266.2,-14.7 266.7,-16.1 267.8,-17.4 269.3,-18.5 271.3,-19.4 273.5,-20.0 275.9,-20.3 278.4,-20.3 280.8,-20.0 283.0,-19.4 284.9,-18.5 286.5,-17.4 287.5,-16.1 288.1,-14.7 288.1,-13.3 287.5,-11.9 286.5,-10.6" fill="#4ade80" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round"/><g class="gl gl2"><polyline class="d" points="277.1,-14.0 251.6,-45.2" fill="none" stroke="#e6e9ef" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3" opacity="0.6"/><polygon class="f" points="233.0,-54.5 267.6,-34.5 267.6,-64.5 233.0,-84.5" fill="#1b1b1b" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round"/><polygon class="f" points="270.2,-36.0 267.6,-34.5 267.6,-64.5 270.2,-66.0" fill="#1b1b1b" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round"/><polygon class="f" points="235.6,-86.0 270.2,-66.0 267.6,-64.5 233.0,-84.5" fill="#1b1b1b" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round"/><polyline class="k" points="239.9,-65.5 248.5,-60.5 255.5,-64.5 261.5,-61.0" fill="none" stroke="#e6e9ef" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><polyline class="k" points="248.5,-60.5 255.5,-48.5 261.5,-45.0" fill="none" stroke="#e6e9ef" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<g id="nodo-n-05" class="node" data-node="N-05"><polygon class="f" points="481.5,0.0 554.3,42.0 554.3,28.0 481.5,-14.0" fill="#1b1b1b" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round"/><polygon class="f" points="627.0,0.0 554.3,42.0 554.3,28.0 627.0,-14.0" fill="#1b1b1b" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round"/><polygon class="f" points="554.3,-56.0 627.0,-14.0 554.3,28.0 481.5,-14.0" fill="#1b1b1b" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round"/><polygon class="dot" points="562.1,-9.5 560.1,-8.6 557.9,-8.0 555.5,-7.7 553.0,-7.7 550.6,-8.0 548.4,-8.6 546.5,-9.5 544.9,-10.6 543.9,-11.9 543.3,-13.3 543.3,-14.7 543.9,-16.1 544.9,-17.4 546.5,-18.5 548.4,-19.4 550.6,-20.0 553.0,-20.3 555.5,-20.3 557.9,-20.0 560.1,-19.4 562.1,-18.5 563.6,-17.4 564.7,-16.1 565.2,-14.7 565.2,-13.3 564.7,-11.9 563.6,-10.6" fill="#4ade80" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round"/><g class="gl gl4"><polyline class="d" points="554.3,-14.0 528.7,-45.2" fill="none" stroke="#e6e9ef" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3" opacity="0.6"/><polygon class="f" points="507.5,-48.0 533.5,-33.0 533.5,-37.0 507.5,-52.0" fill="#1b1b1b" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round"/><polygon class="f" points="559.5,-48.0 533.5,-33.0 533.5,-37.0 559.5,-52.0" fill="#1b1b1b" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round"/><polygon class="f" points="533.5,-67.0 559.5,-52.0 533.5,-37.0 507.5,-52.0" fill="#1b1b1b" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round"/><polygon class="f" points="507.5,-55.0 533.5,-40.0 533.5,-44.0 507.5,-59.0" fill="#1b1b1b" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round"/><polygon class="f" points="559.5,-55.0 533.5,-40.0 533.5,-44.0 559.5,-59.0" fill="#1b1b1b" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round"/><polygon class="f" points="533.5,-74.0 559.5,-59.0 533.5,-44.0 507.5,-59.0" fill="#1b1b1b" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round"/><polygon class="f" points="507.5,-62.0 533.5,-47.0 533.5,-51.0 507.5,-66.0" fill="#1b1b1b" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round"/><polygon class="f" points="559.5,-62.0 533.5,-47.0 533.5,-51.0 559.5,-66.0" fill="#1b1b1b" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round"/><polygon class="f" points="533.5,-81.0 559.5,-66.0 533.5,-51.0 507.5,-66.0" fill="#1b1b1b" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round"/></g></g>
+<g id="nodo-n-07" class="node" data-node="N-07"><polygon class="f" points="758.6,0.0 831.4,42.0 831.4,28.0 758.6,-14.0" fill="#1b1b1b" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round"/><polygon class="f" points="904.1,0.0 831.4,42.0 831.4,28.0 904.1,-14.0" fill="#1b1b1b" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round"/><polygon class="f" points="831.4,-56.0 904.1,-14.0 831.4,28.0 758.6,-14.0" fill="#1b1b1b" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round"/><polygon class="dot live" points="839.2,-9.5 837.2,-8.6 835.0,-8.0 832.6,-7.7 830.2,-7.7 827.7,-8.0 825.5,-8.6 823.6,-9.5 822.1,-10.6 821.0,-11.9 820.4,-13.3 820.4,-14.7 821.0,-16.1 822.1,-17.4 823.6,-18.5 825.5,-19.4 827.7,-20.0 830.2,-20.3 832.6,-20.3 835.0,-20.0 837.2,-19.4 839.2,-18.5 840.7,-17.4 841.8,-16.1 842.3,-14.7 842.3,-13.3 841.8,-11.9 840.7,-10.6" fill="#4fd1e0" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round"/><g class="gl gl6"><polyline class="d" points="831.4,-14.0 805.8,-45.2" fill="none" stroke="#e6e9ef" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3" opacity="0.6"/><polygon class="f" points="787.2,-54.5 821.9,-34.5 821.9,-64.5 787.2,-84.5" fill="#1b1b1b" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round"/><polygon class="f" points="824.5,-36.0 821.9,-34.5 821.9,-64.5 824.5,-66.0" fill="#1b1b1b" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round"/><polygon class="f" points="789.8,-86.0 824.5,-66.0 821.9,-64.5 787.2,-84.5" fill="#1b1b1b" stroke="#e6e9ef" stroke-width="1.25" stroke-linejoin="round"/><polyline class="k" points="791.5,-58.0 817.5,-43.0 817.5,-62.0 791.5,-77.0 791.5,-58.0" fill="none" stroke="#e6e9ef" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><polyline class="k" points="791.5,-72.0 817.5,-57.0" fill="none" stroke="#e6e9ef" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><polyline class="k" points="795.0,-60.0 801.9,-56.0" fill="none" stroke="#e6e9ef" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<g class="lbl"><text x="138.6" y="-221.0" text-anchor="middle" font-family="Geist Mono, ui-monospace, monospace" font-size="11" fill="#8b93a1" letter-spacing="0.5">N-02</text>
+<text x="138.6" y="-202.0" text-anchor="middle" font-family="Geist, system-ui, sans-serif" font-size="15" font-weight="600" fill="#e6e9ef"><tspan x="138.6" dy="0">Acciones legales</tspan></text>
+<text x="138.6" y="-182.0" text-anchor="middle" font-family="Geist Mono, ui-monospace, monospace" font-size="11" fill="#f5a524">En consolidación</text></g>
+<g class="lbl"><text x="415.7" y="-221.0" text-anchor="middle" font-family="Geist Mono, ui-monospace, monospace" font-size="11" fill="#8b93a1" letter-spacing="0.5">N-04</text>
+<text x="415.7" y="-202.0" text-anchor="middle" font-family="Geist, system-ui, sans-serif" font-size="15" font-weight="600" fill="#e6e9ef"><tspan x="415.7" dy="0">Runner</tspan></text>
+<text x="415.7" y="-182.0" text-anchor="middle" font-family="Geist Mono, ui-monospace, monospace" font-size="11" fill="#4ade80">Implementado</text></g>
+<g class="lbl"><text x="692.8" y="-238.0" text-anchor="middle" font-family="Geist Mono, ui-monospace, monospace" font-size="11" fill="#8b93a1" letter-spacing="0.5">N-06</text>
+<text x="692.8" y="-219.0" text-anchor="middle" font-family="Geist, system-ui, sans-serif" font-size="15" font-weight="600" fill="#e6e9ef"><tspan x="692.8" dy="0">Replay y</tspan><tspan x="692.8" dy="17">certificación</tspan></text>
+<text x="692.8" y="-182.0" text-anchor="middle" font-family="Geist Mono, ui-monospace, monospace" font-size="11" fill="#8b93a1">Próxima etapa</text></g>
+<g class="lbl"><text x="0.0" y="68.0" text-anchor="middle" font-family="Geist Mono, ui-monospace, monospace" font-size="11" fill="#8b93a1" letter-spacing="0.5">N-01</text>
+<text x="0.0" y="87.0" text-anchor="middle" font-family="Geist, system-ui, sans-serif" font-size="15" font-weight="600" fill="#e6e9ef"><tspan x="0.0" dy="0">Motor</tspan></text>
+<text x="0.0" y="107.0" text-anchor="middle" font-family="Geist Mono, ui-monospace, monospace" font-size="11" fill="#4fd1e0">Validado</text></g>
+<g class="lbl"><text x="277.1" y="68.0" text-anchor="middle" font-family="Geist Mono, ui-monospace, monospace" font-size="11" fill="#8b93a1" letter-spacing="0.5">N-03</text>
+<text x="277.1" y="87.0" text-anchor="middle" font-family="Geist, system-ui, sans-serif" font-size="15" font-weight="600" fill="#e6e9ef"><tspan x="277.1" dy="0">Estrategia</tspan></text>
+<text x="277.1" y="107.0" text-anchor="middle" font-family="Geist Mono, ui-monospace, monospace" font-size="11" fill="#4ade80">Implementado</text></g>
+<g class="lbl"><text x="554.3" y="68.0" text-anchor="middle" font-family="Geist Mono, ui-monospace, monospace" font-size="11" fill="#8b93a1" letter-spacing="0.5">N-05</text>
+<text x="554.3" y="87.0" text-anchor="middle" font-family="Geist, system-ui, sans-serif" font-size="15" font-weight="600" fill="#e6e9ef"><tspan x="554.3" dy="0">Registro</tspan></text>
+<text x="554.3" y="107.0" text-anchor="middle" font-family="Geist Mono, ui-monospace, monospace" font-size="11" fill="#4ade80">Implementado</text></g>
+<g class="lbl"><text x="831.4" y="68.0" text-anchor="middle" font-family="Geist Mono, ui-monospace, monospace" font-size="11" fill="#8b93a1" letter-spacing="0.5">N-07</text>
+<text x="831.4" y="87.0" text-anchor="middle" font-family="Geist, system-ui, sans-serif" font-size="15" font-weight="600" fill="#e6e9ef"><tspan x="831.4" dy="0">Interfaz</tspan></text>
+<text x="831.4" y="107.0" text-anchor="middle" font-family="Geist Mono, ui-monospace, monospace" font-size="11" fill="#4fd1e0">En desarrollo</text></g>
+</g>
+</svg>
+          </div>
+          <div class="arq-detail" aria-live="polite">
+            <span class="arq-detail-id" id="arq-id">N-01</span>
+            <div>
+              <h3 id="arq-name">Motor</h3>
+              <p id="arq-desc">Representa el estado y resuelve las reglas.</p>
+            </div>
+            <span class="arq-detail-state" id="arq-state">Validado</span>
+          </div>
+          <p class="note">La IA no reemplaza las reglas: opera solo sobre acciones que el motor permite.</p>
+        </section>
+
+        <section class="case-section" id="decisiones">
+          <h2><span>05</span>Decisiones</h2>
+          <ol class="adrs">
+            <li class="adr"><h3><span>ADR-01</span>Núcleo determinista antes que IA compleja</h3>
+              <dl><dt>Contexto</dt><dd>Una IA sofisticada no sirve si ejecuta movimientos inválidos o sus resultados no se pueden repetir.</dd>
+              <dt>Decisión</dt><dd>Priorizar motor, validación de estados y certificación antes de modelos generativos.</dd>
+              <dt>Consecuencia</dt><dd>Las estrategias se pueden comparar con confianza.</dd></dl></li>
+            <li class="adr"><h3><span>ADR-02</span>Vertical completa antes que catálogo superficial</h3>
+              <dl><dt>Contexto</dt><dd>El catálogo tiene 1.782 registros.</dd>
+              <dt>Decisión</dt><dd>Certificar primero 65 cartas únicas de dos mazos completos y sus side decks.</dd>
+              <dt>Consecuencia</dt><dd>Una demostración más estrecha, pero confiable.</dd></dl></li>
+            <li class="adr"><h3><span>ADR-03</span>Evidencia antes que una demo aislada</h3>
+              <dl><dt>Contexto</dt><dd>Una partida que parece funcionar no demuestra estabilidad.</dd>
+              <dt>Decisión</dt><dd>Pruebas automatizadas, semillas reproducibles y registros de ejecución.</dd>
+              <dt>Consecuencia</dt><dd>El comportamiento se evalúa con datos.</dd></dl></li>
+            <li class="adr"><h3><span>ADR-04</span>Complejidad progresiva en la interfaz</h3>
+              <dl><dt>Contexto</dt><dd>El jugador no debería interpretar el estado interno del motor para jugar.</dd>
+              <dt>Decisión</dt><dd>Registro, decisiones del bot y validaciones viven en capas secundarias.</dd>
+              <dt>Consecuencia</dt><dd>El tablero se mantiene legible y el análisis queda disponible.</dd></dl></li>
+          </ol>
+        </section>
+
+        <section class="case-section" id="interfaz">
+          <h2><span>06</span>Sistema de interfaz</h2>
+          <p>Una mesa de juego funcional, no una réplica literal de una mesa física. La jerarquía ordena las zonas del jugador y del oponente, las cartas disponibles, seleccionadas y bloqueadas, la fase y el turno, las acciones primarias y contextuales, los eventos recientes y la información avanzada.</p>
+          <h3 class="sub">Estados de la carta</h3>
+          <ul class="card-states">
+            <li class="cs cs--available">Disponible</li>
+            <li class="cs cs--selected">Seleccionada</li>
+            <li class="cs cs--exhausted">Agotada</li>
+            <li class="cs cs--blocked">Bloqueada</li>
+            <li class="cs cs--muted">Silenciada</li>
+            <li class="cs cs--affected">Afectada</li>
+          </ul>
+          <p>Los componentes nacen de estados reales del motor: el design system funciona como puente entre reglas, Figma y código.</p>
+        </section>
+
+        <section class="case-section" id="validacion">
+          <h2><span>07</span>Validación</h2>
+          <ul class="results">
+            <li><strong>10 / 10</strong><span>Partidas completas Guerrero vs. Sacerdote, con y sin side deck</span></li>
+            <li><strong>141 / 141</strong><span>Pruebas automatizadas de motor y catálogo</span></li>
+          </ul>
+          <div class="finding">
+            <span class="finding-label">Hallazgo de la auditoría</span>
+            <p>Las acciones legales aún no están expuestas como una API única; parte de esa lógica está distribuida entre motor, interfaz y estrategia. Eso define la siguiente etapa: <b>DAR Core v1</b>, con una API de acciones legales, un runner reproducible y fixtures de certificación.</p>
+          </div>
+        </section>
+
+        <section class="case-section" id="resultado">
+          <h2><span>08</span>Resultado</h2>
+          <p>Cerebro Arena pasó de ser una idea para jugar contra un bot a una base verificable para experimentar con mazos, reglas y estrategias: una relación trazable entre reglas, decisiones automatizadas, interfaz y evidencia técnica.</p>
+          <ol class="roadmap">
+            <li><span class="rm-state rm-state--ok">Validado</span><p>Vertical Guerrero vs. Sacerdote y 141 pruebas.</p></li>
+            <li><span class="rm-state rm-state--next">Próxima etapa</span><p>DAR Core v1: centralizar acciones legales, replays reproducibles, ampliar la certificación y una experiencia de análisis post-partida.</p></li>
+            <li><span class="rm-state rm-state--out">Fuera de alcance por ahora</span><p>Meta Lab, RAG y estrategias avanzadas.</p></li>
+          </ol>
+          <a class="case-back" href="trabajos.html">← Volver a Trabajos</a>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var data = {
+        "N-01": ["Motor", "Representa el estado y resuelve las reglas.", "Validado"],
+        "N-02": ["Acciones legales", "Determina qué decisiones están disponibles en cada momento.", "En consolidación"],
+        "N-03": ["Estrategia", "Selecciona una acción válida según un objetivo.", "Implementado"],
+        "N-04": ["Runner", "Ejecuta la partida paso a paso.", "Implementado"],
+        "N-05": ["Registro", "Conserva acciones, estados y resultados.", "Implementado"],
+        "N-06": ["Replay y certificación", "Reproduce y verifica una partida.", "Próxima etapa"],
+        "N-07": ["Interfaz", "Traduce el sistema en información y controles.", "En desarrollo"]
+      };
+      var nodes = document.querySelectorAll(".arq .node");
+      var el = { id: document.getElementById("arq-id"), name: document.getElementById("arq-name"), desc: document.getElementById("arq-desc"), state: document.getElementById("arq-state") };
+      function select(node) {
+        var key = node.getAttribute("data-node"), d = data[key];
+        nodes.forEach(function (n) { n.classList.toggle("is-selected", n === node); n.setAttribute("aria-pressed", n === node ? "true" : "false"); });
+        el.id.textContent = key; el.name.textContent = d[0]; el.desc.textContent = d[1]; el.state.textContent = d[2];
+        el.state.setAttribute("data-state", d[2]);
+      }
+      nodes.forEach(function (node) {
+        var d = data[node.getAttribute("data-node")];
+        node.setAttribute("tabindex", "0");
+        node.setAttribute("role", "button");
+        node.setAttribute("aria-label", node.getAttribute("data-node") + " " + d[0] + ", " + d[2]);
+        node.addEventListener("click", function () { select(node); });
+        node.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(node); } });
+      });
+      var first = document.querySelector('.arq .node[data-node="N-01"]');
+      if (first) select(first);
+      var links = document.querySelectorAll(".case-toc a");
+      if ("IntersectionObserver" in window && links.length) {
+        var map = {};
+        links.forEach(function (a) { map[a.getAttribute("href").slice(1)] = a; });
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) {
+              links.forEach(function (a) { a.classList.remove("is-current"); a.removeAttribute("aria-current"); });
+              var a = map[en.target.id]; if (a) { a.classList.add("is-current"); a.setAttribute("aria-current", "true"); }
+            }
+          });
+        }, { rootMargin: "-20% 0px -70% 0px" });
+        document.querySelectorAll(".case-section").forEach(function (sec) { io.observe(sec); });
+      }
+    })();
+  </script>
+</body>
+</html>
