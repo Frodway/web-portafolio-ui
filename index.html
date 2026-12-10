@@ -45,6 +45,9 @@
   <main class="main">
 
     <section class="hero" id="inicio">
+      <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="img/hero-poster.jpg" aria-hidden="true">
+        <source src="video/hero-paisaje.mp4" type="video/mp4">
+      </video>
       <div class="hero-content">
         <span class="badge"><i aria-hidden="true"></i>Disponible</span>
         <h1>Diseño productos digitales que convierten sistemas complejos en experiencias claras.</h1>
@@ -60,5 +63,13 @@
 
   </main>
 
+  <script>
+    // Respeta la preferencia de reducir movimiento: deja el video en su primer cuadro
+    const heroVideo = document.querySelector('.hero-video');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const syncMotion = () => { if (reduce.matches) { heroVideo.pause(); heroVideo.currentTime = 0; } else { heroVideo.play().catch(() => {}); } };
+    reduce.addEventListener('change', syncMotion);
+    syncMotion();
+  </script>
 </body>
 </html>
