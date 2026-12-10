@@ -58,55 +58,7 @@
       </div>
     </section>
 
-    <section class="section" id="sobre-mi">
-      <h2>Diseño en la intersección entre interfaz y sistema.</h2>
-      <div class="prose">
-        <p>Soy diseñador de interfaces y me interesa lo que ocurre detrás de una pantalla: las reglas, los componentes, los estados y las decisiones que permiten que un producto sea coherente.</p>
-        <p>Mi experiencia se ha desarrollado en productos con procesos complejos, donde diseñar una pantalla aislada no es suficiente. Organizo flujos, defino patrones reutilizables, documento criterios y colaboro con desarrollo para que la experiencia implementada conserve la intención del diseño.</p>
-        <p>Busco aportar en equipos donde el diseño participe en la construcción del sistema, no solamente en su capa visual.</p>
-      </div>
-    </section>
-
-    <section class="section" id="trabajos">
-      <h2>Trabajos</h2>
-      <div class="projects">
-        <article class="project">
-          <span class="project-meta">Caso principal</span>
-          <h3>Cerebro Arena</h3>
-          <p>Diseño de una plataforma para desarrollar y validar un juego de cartas complejo: partidas simuladas, estrategias automatizadas y resultados reproducibles.</p>
-          <span class="project-tag">Caso en preparación</span>
-        </article>
-        <article class="project">
-          <span class="project-meta">Caso breve</span>
-          <h3>Gobernanza de Design Systems</h3>
-          <p>Una propuesta para detectar inconsistencias, deuda visual y problemas de adopción en productos construidos sobre librerías de terceros.</p>
-          <span class="project-tag">Caso en preparación</span>
-        </article>
-        <article class="project">
-          <span class="project-meta">Caso breve · confidencial</span>
-          <h3>Producto municipal</h3>
-          <p>Estandarización de interfaces y flujos para procesos administrativos complejos: funcionarios, remuneraciones, tesorería y documentación digital.</p>
-          <span class="project-tag">Caso en preparación</span>
-        </article>
-      </div>
-    </section>
-
   </main>
 
-  <script>
-    // Marca en la barra lateral la sección visible
-    const items = [...document.querySelectorAll('.nav .nav-item')];
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        items.forEach((a) => {
-          const on = a.getAttribute('href') === '#' + entry.target.id;
-          a.classList.toggle('is-active', on);
-          on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
-        });
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    document.querySelectorAll('main > section').forEach((s) => observer.observe(s));
-  </script>
 </body>
 </html>
