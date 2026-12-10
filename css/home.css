@@ -304,9 +304,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* ── Trabajos ────────────────────────── */
-.page-head { display: flex; flex-direction: column; gap: 8px; }
-.page-head h1 { margin: 0; font-size: clamp(2rem, 1.4rem + 1.6vw, 2.75rem); line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; }
-.page-head p { margin: 0; font-size: clamp(1.05rem, 0.95rem + 0.3vw, 1.25rem); color: var(--text-muted); }
+.banner p { margin: 0; max-width: 620px; font-size: clamp(1.05rem, 0.95rem + 0.35vw, 1.3rem); line-height: 1.5; color: rgba(250, 250, 250, 0.85); }
 
 .works-section { justify-content: flex-end; }
 .works {
