@@ -66,6 +66,7 @@ const V = {};          // nombre → variable
 const S = {};          // nombre → estilo de texto
 const F = { sans: {}, mono: {} };
 let colorCol, radiusCol, LIGHT, DARK;
+let SINGLE = false; // true cuando el plan de Figma solo permite 1 modo por colección
 
 function hex(h) {
   h = h.replace("#", "");
@@ -96,6 +97,7 @@ function stroke(node, name, weight) {
 }
 
 function setMode(node, mode) {
+  if (!mode || SINGLE) return;
   try { node.setExplicitVariableModeForCollection(colorCol, mode); }
   catch (e) { node.setExplicitVariableModeForCollection(colorCol.id, mode); }
 }
@@ -221,10 +223,18 @@ function buildVariables() {
   colorCol = figma.variables.createVariableCollection("shadcn · color");
   LIGHT = colorCol.modes[0].modeId;
   colorCol.renameMode(LIGHT, "Light");
-  DARK = colorCol.addMode("Dark");
+  try {
+    DARK = colorCol.addMode("Dark");
+  } catch (e) {
+    // Plan gratuito de Figma: 1 modo por colección. Se usa solo el tema oscuro.
+    SINGLE = true;
+    DARK = LIGHT;
+    LIGHT = null;
+    colorCol.renameMode(DARK, "Dark");
+  }
   for (const [name, [l, d]] of Object.entries(COLORS)) {
     const v = figma.variables.createVariable(name, colorCol, "COLOR");
-    v.setValueForMode(LIGHT, hex(l));
+    if (LIGHT) v.setValueForMode(LIGHT, hex(l));
     v.setValueForMode(DARK, hex(d));
     v.setVariableCodeSyntax("WEB", "var(--" + name.split("/").pop() + ")");
     V[name.split("/").pop()] = v;
@@ -490,7 +500,7 @@ async function label(parent, chars) {
 
 async function foundationsPage(page) {
   const root = box("Fundamentos", { dir: "HORIZONTAL", gap: 40, align: "MIN" });
-  for (const [modeName, mode] of [["Light", LIGHT], ["Dark", DARK]]) {
+  for (const [modeName, mode] of [["Light", LIGHT], ["Dark", DARK]].filter((m) => m[1])) {
     const col = box("Color · " + modeName, { dir: "VERTICAL", px: 32, py: 32, gap: 12, align: "MIN", bg: "background", stroke: "border", radius: "radius-xl" });
     setMode(col, mode);
     col.appendChild(await text("Color · " + modeName, "text-2xl/semibold", "foreground"));
@@ -535,7 +545,7 @@ async function componentsPage(page) {
   const root = box("Componentes", { dir: "VERTICAL", px: 48, py: 48, gap: 20, align: "MIN", bg: "background" });
   setMode(root, DARK);
   root.appendChild(await text("Componentes · shadcn/ui", "text-3xl/semibold", "foreground"));
-  root.appendChild(await text("Modo Dark aplicado al marco. Cambia el modo en el panel Layer › Appearance para ver Light.", "text-sm/regular", "muted-foreground"));
+  root.appendChild(await text(SINGLE ? "Tema Dark (tu plan de Figma permite un solo modo)." : "Modo Dark aplicado al marco. Cambia el modo en Layer › Appearance para ver Light.", "text-sm/regular", "muted-foreground"));
 
   C.button = await buildButton();
   C.badge = await buildBadge();
@@ -607,7 +617,7 @@ async function examplePanel(mode, modeName) {
 async function examplePage(page) {
   const root = box("Ejemplo", { gap: 48, align: "MIN" });
   root.appendChild(await examplePanel(DARK, "Dark"));
-  root.appendChild(await examplePanel(LIGHT, "Light"));
+  if (LIGHT) root.appendChild(await examplePanel(LIGHT, "Light"));
   page.appendChild(root);
 }
 
@@ -630,7 +640,7 @@ async function main() {
 
   await figma.setCurrentPageAsync(pComp);
   figma.viewport.scrollAndZoomIntoView(pComp.children);
-  figma.closePlugin("Listo: variables, estilos de texto y " + Object.keys(C).length + " componentes creados.");
+  figma.closePlugin("Listo: " + Object.keys(C).length + " componentes creados." + (SINGLE ? " Tu plan permite 1 modo: se creó solo el tema Dark." : " Modos Light y Dark."));
 }
 
 main().catch((e) => {
