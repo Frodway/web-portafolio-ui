@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Método de trabajo para construir un sistema de diseño verificable y legible por agentes de IA.">
+  <title>Método de sistema de diseño | Francisco Rodway</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+
+  <aside class="sidebar">
+    <a class="profile" href="index.html">
+      <img class="profile-avatar" src="img/avatar.png" alt="" width="36" height="36" onerror="this.src='img/yo.png'">
+      <span class="profile-text">
+        <span class="profile-name">Francisco Rodway</span>
+        <span class="profile-role">Diseñador de interfaces</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Navegación principal">
+      <a class="nav-item" href="index.html">
+        <svg xmlns="http://www.w3.org/2000/svg" class="ic ic-home" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><style>svg.ic *{stroke:var(--icon-color,#E6E9EF)}svg.ic g,svg.ic path,svg.ic circle,svg.ic rect{transform-box:fill-box}@media (prefers-reduced-motion:reduce){svg.ic *{animation:none!important}}:is(svg.ic-home:hover, :hover > svg.ic-home, a:hover svg.ic-home, button:hover svg.ic-home, svg.ic-home.is-playing) .house{animation:home-hop .55s cubic-bezier(.34,1.56,.64,1)}:is(svg.ic-home:hover, :hover > svg.ic-home, a:hover svg.ic-home, button:hover svg.ic-home, svg.ic-home.is-playing) .roof{stroke-dasharray:24;animation:home-roof .6s cubic-bezier(.65,0,.35,1)}:is(svg.ic-home:hover, :hover > svg.ic-home, a:hover svg.ic-home, button:hover svg.ic-home, svg.ic-home.is-playing) .door{transform-origin:50% 100%;animation:home-door .6s cubic-bezier(.34,1.56,.64,1)}@keyframes home-hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-1.5px)}}@keyframes home-roof{0%{stroke-dashoffset:24}100%{stroke-dashoffset:0}}@keyframes home-door{0%{transform:scaleY(.2)}100%{transform:scaleY(1)}}</style><g class="house"><path class="roof" d="M3.5 10.5 12 3.5l8.5 7" fill="none" stroke="#E6E9EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 9v10.5a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9" fill="none" stroke="#E6E9EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path class="door" d="M10 20.5v-4.5a2 2 0 0 1 4 0v4.5" fill="none" stroke="#E6E9EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+        Inicio
+      </a>
+      <a class="nav-item" href="sobre-mi.html">
+        <svg xmlns="http://www.w3.org/2000/svg" class="ic ic-person" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><style>svg.ic *{stroke:var(--icon-color,#E6E9EF)}svg.ic g,svg.ic path,svg.ic circle,svg.ic rect{transform-box:fill-box}@media (prefers-reduced-motion:reduce){svg.ic *{animation:none!important}}:is(svg.ic-person:hover, :hover > svg.ic-person, a:hover svg.ic-person, button:hover svg.ic-person, svg.ic-person.is-playing) .arm-l{transform-origin:100% 100%;animation:arm-l .7s cubic-bezier(.65,0,.35,1)}:is(svg.ic-person:hover, :hover > svg.ic-person, a:hover svg.ic-person, button:hover svg.ic-person, svg.ic-person.is-playing) .arm-r{transform-origin:0% 100%;animation:arm-r .7s cubic-bezier(.65,0,.35,1)}:is(svg.ic-person:hover, :hover > svg.ic-person, a:hover svg.ic-person, button:hover svg.ic-person, svg.ic-person.is-playing) .head{animation:head .7s cubic-bezier(.65,0,.35,1)}@keyframes arm-l{0%,100%{transform:rotate(0)}30%,60%{transform:rotate(22deg)}}@keyframes arm-r{0%,100%{transform:rotate(0)}30%,60%{transform:rotate(-22deg)}}@keyframes head{0%,100%{transform:translateY(0)}30%,60%{transform:translateY(-1.25px)}}</style><g class="body"><circle class="head" cx="12" cy="4.5" r="1.75" fill="none" stroke="#E6E9EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path class="arm-l" d="M12 9.5c-2.4 0-4.7-.3-7-1" fill="none" stroke="#E6E9EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path class="arm-r" d="M12 9.5c2.4 0 4.7-.3 7-1" fill="none" stroke="#E6E9EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 9.5V14m0 0-3.5 6.5M12 14l3.5 6.5" fill="none" stroke="#E6E9EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+        Sobre mí
+      </a>
+      <a class="nav-item is-active" href="trabajos.html">
+        <svg xmlns="http://www.w3.org/2000/svg" class="ic ic-case" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><style>svg.ic *{stroke:var(--icon-color,#E6E9EF)}svg.ic g,svg.ic path,svg.ic circle,svg.ic rect{transform-box:fill-box}@media (prefers-reduced-motion:reduce){svg.ic *{animation:none!important}}:is(svg.ic-case:hover, :hover > svg.ic-case, a:hover svg.ic-case, button:hover svg.ic-case, svg.ic-case.is-playing) .case{transform-origin:50% 100%;animation:case-tilt .7s cubic-bezier(.65,0,.35,1)}:is(svg.ic-case:hover, :hover > svg.ic-case, a:hover svg.ic-case, button:hover svg.ic-case, svg.ic-case.is-playing) .handle{animation:case-handle .7s cubic-bezier(.34,1.56,.64,1)}@keyframes case-tilt{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}55%{transform:rotate(4deg)}80%{transform:rotate(-1.5deg)}}@keyframes case-handle{0%,100%{transform:translateY(0)}30%{transform:translateY(-1.5px)}}</style><g class="case"><path class="handle" d="M9 7.5v-2A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5v2" fill="none" stroke="#E6E9EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="7.5" width="18" height="12.5" rx="2" fill="none" stroke="#E6E9EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path class="belt" d="M3 12.5h18" fill="none" stroke="#E6E9EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+        Trabajos
+      </a>
+    </nav>
+
+    <a class="nav-item nav-contact" href="https://www.linkedin.com/in/francisco-rodway/" target="_blank" rel="noopener">
+      <svg xmlns="http://www.w3.org/2000/svg" class="ic ic-phone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><style>svg.ic *{stroke:var(--icon-color,#E6E9EF)}svg.ic g,svg.ic path,svg.ic circle,svg.ic rect{transform-box:fill-box}@media (prefers-reduced-motion:reduce){svg.ic *{animation:none!important}}:is(svg.ic-phone:hover, :hover > svg.ic-phone, a:hover svg.ic-phone, button:hover svg.ic-phone, svg.ic-phone.is-playing) .handset{transform-origin:30% 70%;animation:ring .6s cubic-bezier(.65,0,.35,1)}:is(svg.ic-phone:hover, :hover > svg.ic-phone, a:hover svg.ic-phone, button:hover svg.ic-phone, svg.ic-phone.is-playing) .ln{stroke-dasharray:7;animation:ln .5s cubic-bezier(.65,0,.35,1) both}:is(svg.ic-phone:hover, :hover > svg.ic-phone, a:hover svg.ic-phone, button:hover svg.ic-phone, svg.ic-phone.is-playing) .ln2{animation-delay:.08s}:is(svg.ic-phone:hover, :hover > svg.ic-phone, a:hover svg.ic-phone, button:hover svg.ic-phone, svg.ic-phone.is-playing) .ln3{animation-delay:.16s}@keyframes ring{0%,100%{transform:rotate(0)}15%,45%{transform:rotate(-10deg)}30%,60%{transform:rotate(8deg)}75%{transform:rotate(-3deg)}}@keyframes ln{0%{stroke-dashoffset:7}100%{stroke-dashoffset:0}}</style><path class="handset" d="M8.2 4.5H6.1a2 2 0 0 0-2 2.1c.3 7.1 6.2 13 13.3 13.3a2 2 0 0 0 2.1-2v-2.1a1 1 0 0 0-.7-1l-2.7-.9a1 1 0 0 0-1 .25l-1.3 1.3a10 10 0 0 1-4.9-4.9l1.3-1.3a1 1 0 0 0 .25-1l-.9-2.7a1 1 0 0 0-1-.7Z" fill="none" stroke="#E6E9EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path class="ln ln1" d="M14 4h6" fill="none" stroke="#E6E9EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path class="ln ln2" d="M15.5 7.5H20" fill="none" stroke="#E6E9EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path class="ln ln3" d="M17 11h3" fill="none" stroke="#E6E9EF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Conversemos
+    </a>
+  </aside>
+
+  <main class="main main--case">
+    <nav class="breadcrumb" aria-label="Ruta"><a href="index.html">inicio</a> / <a href="trabajos.html">Trabajos</a> / <span aria-current="page">Método</span></nav>
+
+    <header class="case-head">
+      <div class="case-tags">
+        <span class="status status--ok"><i aria-hidden="true"></i>En producción</span>
+        <span class="case-type">Sistema de diseño · Caso bajo NDA</span>
+      </div>
+      <h1>Método: cómo construyo un sistema de diseño</h1>
+      <p>Cómo llevé el sistema de diseño de una plataforma de gestión municipal desde una auditoría hasta un paquete versionado, verificado en cada cambio y legible para personas y agentes de IA.</p>
+    </header>
+
+    <figure class="case-hero src-map" aria-labelledby="src-map-cap">
+      <div class="src-map-col">
+        <span class="src-map-label">Fuentes únicas</span>
+        <ul>
+          <li><b>Código</b><span>La API de cada componente</span></li>
+          <li><b>Reglas</b><span>Cuándo usarlo y cuándo no</span></li>
+          <li><b>RFC</b><span>Por qué se decidió así</span></li>
+          <li><b>Tokens</b><span>Los valores visuales</span></li>
+        </ul>
+      </div>
+      <div class="src-map-arrow" aria-hidden="true">
+        <svg viewBox="0 0 120 24"><path d="M0 12h112m-8-7 8 7-8 7"/></svg>
+        <span>se genera y se verifica</span>
+      </div>
+      <div class="src-map-col">
+        <span class="src-map-label">Derivado</span>
+        <ul class="src-map-out">
+          <li>Sitio de documentación</li>
+          <li>Storybook</li>
+          <li>Hojas de estilo y tema</li>
+          <li>Paquete para agentes de IA</li>
+          <li>Índices y mapas de migración</li>
+        </ul>
+      </div>
+      <figcaption id="src-map-cap">Cada dato vive en un solo lugar. Todo lo demás se deriva y la integración continua comprueba que siga alineado.</figcaption>
+    </figure>
+
+    <dl class="case-meta">
+      <div><dt>Rol</dt><dd>Diseñador y responsable del sistema de diseño</dd></div>
+      <div><dt>Responsable de</dt><dd>Auditoría, arquitectura de tokens, librería en Figma, componentes en código, gobernanza, documentación, accesibilidad y capa para agentes de IA</dd></div>
+      <div><dt>Período</dt><dd>Sep. – dic. 2026</dd></div>
+    </dl>
+
+    <p class="case-question">¿Cómo se construye un sistema de diseño que las personas y los agentes de IA puedan usar sin tener que adivinar?</p>
+
+    <div class="case-body">
+      <nav class="case-toc" aria-label="Secciones del caso">
+        <ol>
+          <li><a href="#principios">01 Principios</a></li>
+          <li><a href="#diagnostico">02 Diagnóstico</a></li>
+          <li><a href="#tokens">03 Tokens</a></li>
+          <li><a href="#fuente">04 Fuente única</a></li>
+          <li><a href="#gobernanza">05 Gobernanza</a></li>
+          <li><a href="#calidad">06 Calidad</a></li>
+          <li><a href="#ia">07 IA</a></li>
+          <li><a href="#aprendizajes">08 Aprendizajes</a></li>
+        </ol>
+      </nav>
+
+      <div class="case-content">
+        <section class="case-section" id="principios">
+          <h2><span>01</span>Principios</h2>
+          <p>Todo el método aplica tres ideas. Las escribí antes de construir y las uso para resolver cualquier duda.</p>
+          <ol class="principles">
+            <li>
+              <span class="principle-n">P-01</span>
+              <h3>Evidencia antes que opinión</h3>
+              <p>No creo ni cambio nada sin medir antes cómo se usa de verdad en el producto. Muchas veces la respuesta correcta es no crear.</p>
+            </li>
+            <li>
+              <span class="principle-n">P-02</span>
+              <h3>La decisión queda escrita antes de construir</h3>
+              <p>Lo que afecta a varios equipos o cuesta revertir se decide por escrito, con alternativas y un plan para deshacerlo.</p>
+            </li>
+            <li>
+              <span class="principle-n">P-03</span>
+              <h3>Cada dato vive en un solo lugar</h3>
+              <p>La API en el código, el uso en las reglas, el porqué en las decisiones y los valores en los tokens. Lo demás se genera y se verifica.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section class="case-section" id="diagnostico">
+          <h2><span>02</span>Diagnóstico</h2>
+          <p>Antes de crear componentes, audité los dos lados: en Figma, qué propiedades estaban conectadas a variables; en el código del producto, cuántas veces se repetía cada patrón y si alguien ya lo encapsulaba.</p>
+          <ul class="results">
+            <li><strong>271</strong><span>Páginas del producto auditadas</span></li>
+            <li><strong>72</strong><span>Seguían la plantilla de página canónica. 202 no tenían breadcrumb.</span></li>
+          </ul>
+          <p>Cada hallazgo cayó en uno de tres grupos. Eso separó lo mecánico, que se arregla en lote y sin riesgo, de lo que necesita criterio de diseño.</p>
+          <ul class="triage">
+            <li><b class="tri tri--ok">Sin cambio visual</b><span>El valor ya está en la escala; solo falta conectarlo al token.</span></li>
+            <li><b class="tri tri--warn">Decisión de diseño</b><span>El valor está fuera de la escala y hay que decidir.</span></li>
+            <li><b class="tri tri--muted">Así por diseño</b><span>Ilustraciones, formas especiales o artefactos del escalado de íconos.</span></li>
+          </ul>
+          <div class="criterion">
+            <span class="badge"><i aria-hidden="true"></i>Orden de trabajo</span>
+            <p>Primero las bases, después los componentes base y al final los patrones de pantalla.</p>
+          </div>
+        </section>
+
+        <section class="case-section" id="tokens">
+          <h2><span>03</span>Tokens</h2>
+          <p>Tres capas, cada una con una sola responsabilidad. Quien diseña o programa elige por intención («texto secundario», «superficie elevada»), no por valor, y el modo oscuro sale de la capa semántica sin tocar los componentes.</p>
+          <ol class="layers">
+            <li><span class="layer-name">Primitivos</span><span class="layer-desc">Paletas, neutros, transparencias, espaciado, radio, borde, tipografía y movimiento</span><span class="layer-mode">1 modo</span></li>
+            <li><span class="layer-name">Semánticos</span><span class="layer-desc">Roles: texto, relleno, borde, ícono, superficie, estados y marca</span><span class="layer-mode layer-mode--2">Claro · Oscuro</span></li>
+            <li><span class="layer-name">De componente</span><span class="layer-desc">Solo lo propio de una pieza que no encaja en ninguna escala general</span><span class="layer-mode">1 modo</span></li>
+          </ol>
+          <h3 class="sub">Simplificar fue la parte más importante</h3>
+          <ul class="reqs">
+            <li><b>Roles</b>Fusioné dos esquemas de nombres para lo mismo en uno solo, por roles. Dos esquemas obligan a cada persona y a cada agente a adivinar.</li>
+            <li><b>Texto</b>Cambié una escala de tamaños sueltos por 12 roles tipográficos, de Display a Caption. Un tamaño suelto no dice para qué sirve.</li>
+            <li><b>Escalas</b>Los radios grandes eran todos círculos o píldoras: un solo token de «redondeo completo» en vez de un valor por tamaño.</li>
+            <li><b>Librería</b>La librería quedó en 340 variables, el 100 % documentadas, y los componentes totalmente vinculados pasaron de 46 a 120.</li>
+          </ul>
+        </section>
+
+        <section class="case-section" id="fuente">
+          <h2><span>04</span>Fuente única</h2>
+          <p>Si diseño y código pueden divergir en silencio, terminan divergiendo. Por eso la sincronización va en un solo sentido, y la fuente cambió de lugar cuando el proyecto lo pidió.</p>
+          <ol class="roadmap">
+            <li><span class="rm-state rm-state--out">Fase 1 · Figma como fuente</span><p>Las variables se exportaban a un archivo de datos y desde ahí se generaban las hojas de estilo, el tema tipado y los ajustes de componentes.</p></li>
+            <li><span class="rm-state rm-state--ok">Fase 2 · El repositorio como fuente</span><p>Cuando el código empezó a tener correcciones propias, como ajustes de contraste, exportar desde Figma las pisaba. Moví la fuente a un archivo versionado en el repositorio: un token se cambia ahí y todo se regenera.</p></li>
+          </ol>
+          <div class="finding">
+            <span class="finding-label">Lo que aprendí</span>
+            <p>Que dos valores coincidan no prueba que se use el token correcto: dos roles distintos pueden tener el mismo color. Cuando una diferencia con Figma no se puede verificar, queda registrada como <b>aviso</b> o <b>no verificable</b>, nunca como validada.</p>
+          </div>
+        </section>
+
+        <section class="case-section" id="gobernanza">
+          <h2><span>05</span>Gobernanza</h2>
+          <p>Sin un filtro, un sistema crece con cada pedido y termina siendo un catálogo de casos aislados. Antes de crear cualquier pieza, un filtro de decisión da una de tres salidas.</p>
+          <ul class="outcomes">
+            <li class="outcome outcome--no"><span>No crear</span><p>La librería de base o una regla de uso ya lo resuelven, o es algo propio de una sola aplicación.</p></li>
+            <li class="outcome outcome--direct"><span>Crear directo</span><p>Cambio acotado: una ficha de media página con problema, evidencia y criterio de terminado.</p></li>
+            <li class="outcome outcome--rfc"><span>Preparar una RFC</span><p>Hay evidencia de repetición y el cambio afecta a varios equipos o cuesta revertir.</p></li>
+          </ul>
+          <h3 class="sub">El flujo de una RFC</h3>
+          <ol class="flow">
+            <li><b>Delimitar y medir</b>La necesidad en una frase y su uso real</li>
+            <li><b>Filtro de decisión</b>No crear, crear directo o RFC</li>
+            <li><b>Especificar</b>Alternativas, contrato, migración y plan para revertir</li>
+            <li><b>Aprobar</b>Una persona dueña la acepta</li>
+            <li><b>Fijar la fuente</b>Contrato tipado y regla de uso</li>
+            <li><b>Implementar</b>Los cambios entran como enmiendas, nunca en silencio</li>
+            <li><b>Verificar y publicar</b>Por lotes, con simulación previa</li>
+          </ol>
+          <ul class="stats stats--3">
+            <li class="stat"><span class="stat-value-lg">20</span><span class="stat-label">RFCs</span><span class="stat-value">Decisiones escritas con historia</span></li>
+            <li class="stat"><span class="stat-value-lg">100</span><span class="stat-label">Contratos</span><span class="stat-value">Qué token pinta cada parte</span></li>
+            <li class="stat"><span class="stat-value-lg">159</span><span class="stat-label">Reglas de uso</span><span class="stat-value">Estructuradas y verificables</span></li>
+          </ul>
+        </section>
+
+        <section class="case-section" id="calidad">
+          <h2><span>06</span>Calidad</h2>
+          <p>En un sistema con muchas fuentes derivadas, la única forma de mantener la coherencia es que una máquina la revise en cada cambio. Los validadores corren antes de cada commit y en la integración continua.</p>
+          <ul class="guards">
+            <li><b>Sincronía</b><span>Reglas, documentación y novedades dicen lo mismo</span></li>
+            <li><b>Tokens</b><span>Tema tipado y hojas de estilo coinciden</span></li>
+            <li><b>Contraste</b><span>Pares semánticos AA en los dos modos</span></li>
+            <li><b>Contratos</b><span>Cada token declarado existe y cumple</span></li>
+            <li><b>Estilo</b><span>Sin colores literales en componentes</span></li>
+            <li><b>Composición</b><span>Un solo primario, confirmar antes de eliminar</span></li>
+            <li><b>Deuda congelada</b><span>Lo heredado puede achicarse, no crecer</span></li>
+            <li><b>Cifras</b><span>Los números citados salen de fuentes reales</span></li>
+          </ul>
+          <div class="verdicts" role="list" aria-label="Resultados posibles de un validador">
+            <span role="listitem" class="verdict verdict--err">Error</span>
+            <span role="listitem" class="verdict verdict--warn">Aviso</span>
+            <span role="listitem" class="verdict verdict--unk">No se puede decidir</span>
+          </div>
+          <p class="note">Un validador sin información suficiente lo dice: no aprueba ni rechaza a ciegas. Y uno sin hallazgos no aprueba el código; la revisión humana sigue siendo necesaria.</p>
+          <p>La accesibilidad es un criterio de aceptación, no una revisión al final: el contraste se corrige en la capa semántica, nunca con un color suelto, y un componente no está listo si sus historias tienen violaciones críticas. Cada excepción tiene nombre, responsable y fecha de vencimiento.</p>
+          <ul class="results results--3">
+            <li><strong>1.241</strong><span>Pruebas unitarias</span></li>
+            <li><strong>18</strong><span>Versiones publicadas en tres meses y medio</span></li>
+            <li><strong>680 → 30</strong><span>Usos de <code>!important</code> en el CSS</span></li>
+          </ul>
+        </section>
+
+        <section class="case-section" id="ia">
+          <h2><span>07</span>Diseño legible por IA</h2>
+          <p>Cada vez más interfaces las escribe un agente. Si el agente no entiende el sistema, lo esquiva: usa la librería de base directa, inventa propiedades o pone colores a mano. Por eso el sistema también se documenta para agentes.</p>
+          <ul class="reqs">
+            <li><b>Paquete</b>Un paquete de consulta que se genera en cada build: manifiesto, API extraída del código, contratos, reglas, tokens y mapa de migración. Es determinista: dos builds dan exactamente lo mismo.</li>
+            <li><b>MCP</b>Un servidor de solo lectura con 8 herramientas para que el agente consulte en vez de leer archivos sueltos: buscar por intención, leer una regla o validar un fragmento de código.</li>
+            <li><b>Búsqueda</b>Cada regla incluye una frase de «cuándo usar» en lenguaje natural, y un validador comprueba que se encuentre buscándola con sus propias palabras.</li>
+          </ul>
+          <h3 class="sub">Cómo lo medí</h3>
+          <p>Un benchmark con tareas escritas por intención, sin nombrar el componente esperado. Cada vista se corrige de forma mecánica (¿compila?, ¿inventa propiedades?, ¿usa colores a mano?) y con un modelo juez que no sabe en qué condición se generó. Las tareas para afinar la documentación y las de evaluar están separadas: si mides con las mismas tareas con las que afinaste, te engañas.</p>
+          <ul class="results">
+            <li><strong>0,34 → 0,92</strong><span>Nota del agente con la documentación, con 24 de 24 componentes correctos</span></li>
+            <li><strong>0,25 → 0,97</strong><span>En tareas nuevas que el agente nunca vio</span></li>
+          </ul>
+        </section>
+
+        <section class="case-section" id="aprendizajes">
+          <h2><span>08</span>Aprendizajes</h2>
+          <p>Lo más valioso fue decir «no»: no envolver un componente que ya funcionaba bien con reglas de uso evitó mucha complejidad. Y documentar para agentes mejoró la documentación para personas, porque obliga a ser explícito.</p>
+          <h3 class="sub">Qué haría distinto</h3>
+          <ul class="learn">
+            <li><b>La fuente de tokens en el repositorio desde el día uno</b><span>y que Figma la refleje, para no migrar la fuente a mitad del camino.</span></li>
+            <li><b>La auditoría de contraste al definir la paleta</b><span>y no después, cuando obliga a reasignar muchas capas.</span></li>
+            <li><b>Pocos validadores, pero desde el primer commit</b><span>Agregarlos tarde obliga a limpiar mucho de golpe.</span></li>
+            <li><b>El esquema de las reglas antes de escribir la primera</b><span>con su validador, para no tener que normalizarlas después.</span></li>
+            <li><b>Tareas de afinar y de evaluar separadas desde el inicio</b><span>para que el benchmark mida y no confirme.</span></li>
+          </ul>
+          <div class="criterion">
+            <span class="badge"><i aria-hidden="true"></i>Medir cambia las conversaciones</span>
+            <p>Con cifras, las discusiones de diseño pasan de «me gusta» a «en tantas pantallas pasa esto».</p>
+          </div>
+          <p class="note">El sistema original está bajo acuerdo de confidencialidad, así que este caso muestra el método y las cifras, no los archivos. Puedo profundizar en una conversación.</p>
+          <a class="case-back" href="trabajos.html">← Volver a Trabajos</a>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var links = document.querySelectorAll(".case-toc a");
+      var secs = document.querySelectorAll(".case-section");
+      function spy() {
+        var line = window.innerHeight * 0.35, current = secs[0];
+        secs.forEach(function (sec) { if (sec.getBoundingClientRect().top <= line) current = sec; });
+        links.forEach(function (a) {
+          var on = a.getAttribute("href") === "#" + current.id;
+          a.classList.toggle("is-current", on);
+          if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+        });
+      }
+      if (links.length) { window.addEventListener("scroll", spy, { passive: true }); spy(); }
+    })();
+  </script>
+</body>
+</html>
